@@ -1,0 +1,29 @@
+project:
+  type: default
+  output-dir: _site
+  render:
+    - index.qmd
+
+lang: en
+
+format:
+  revealjs:
+    theme: [default, assets/theme.scss]
+    # 16:9 canvas; reveal.js scales it to fit the projector
+    width: 1280
+    height: 720
+    margin: 0.06
+    center: false
+    transition: none
+    background-transition: none
+    slide-number: c/t
+    show-slide-number: all
+    hash-type: number
+    controls: true
+    progress: true
+    preview-links: false
+    footer: "Jackson School of Geosciences · AI in Geoscience"
+    # Add the official JSG lockup once UMAC/JSG Communications provides it.
+    # UMAC rules: do not recreate or modify CSU marks.
+    # logo: assets/img/jsg-lockup.svg
+    pdf-separate-fragments: false

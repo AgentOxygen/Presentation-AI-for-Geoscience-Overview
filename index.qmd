@@ -1,0 +1,50 @@
+---
+title: "AI in Geoscience"
+subtitle: "An introduction for the Jackson School community"
+author:
+  - name: "Speaker Name"  # TODO: presenter name and title
+    affiliation: "Jackson School of Geosciences, The University of Texas at Austin"
+# date: "2027-01-15"  # TODO: session date (YYYY-MM-DD)
+---
+
+## Goals for today
+
+- Map the AI landscape and see where familiar tools fit
+- Know which AI tools UT provides and how to get started
+- Explore where AI might help in research, teaching, and everyday work
+- Use AI thoughtfully: protect data and check what it tells you
+
+::: takeaway
+No prior AI experience needed. Go at your own pace.
+:::
+
+::: notes
+- Welcome everyone: students, staff, and faculty.
+- Quick show of hands: who has tried an AI chat tool? Who uses one weekly?
+- This is a starting point for conversation, not a training course.
+:::
+
+# AI at UT {.section-divider background-color="#bf5700"}
+
+## Which tools can I use with which data?
+
+| Tool | Published | Controlled | Confidential |
+|------------------------|:------:|:------:|:------:|
+| Microsoft 365 Copilot Chat | [Yes]{.yes} | [Yes]{.yes} | [No]{.no} |
+| ChatGPT Edu (OpenAI Edu) | [Yes]{.yes} | [Yes]{.yes} | [No]{.no} |
+| Claude Edu | [Yes]{.yes} | [Yes]{.yes} | [No]{.no} |
+| UT Sage | [Yes]{.yes} | [Yes]{.yes} | [No]{.no} |
+| Google Gemini | [Yes]{.yes} | [No]{.no} | [No]{.no} |
+| Personal (free) ChatGPT or Claude | [Yes]{.yes} | [No]{.no} | [No]{.no} |
+
+::: takeaway
+Sign in with your UT EID. Approval covers UT's own instances only.
+:::
+
+[Source: UT Information Security Office decision matrix, December 2026. Check [security.utexas.edu/ai-tools](https://security.utexas.edu/ai-tools) before using university data.]{.muted}
+
+::: notes
+- Approval applies only to UT's own instances, so sign in with your EID, not a personal account.
+- With controlled or confidential data in scope, ISO requires web search to be turned off.
+- Paid licenses (M365 Copilot, HIPAA editions) cover more. Contact ISO if unsure.
+:::

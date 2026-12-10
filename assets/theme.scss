@@ -1,0 +1,155 @@
+/*-- scss:defaults --*/
+
+// Libre Franklin is UMAC's typeface for web and digital work.
+@import url("https://fonts.googleapis.com/css2?family=Libre+Franklin:ital,wght@0,400;0,600;0,700;1,400&display=swap");
+
+// UT Austin palette, from the UMAC Brand Center (umac.utexas.edu/brand-center/colors/)
+$ut-burnt-orange: #bf5700;
+$ut-charcoal: #333f48;
+$ut-orange: #f8971f;
+$ut-warm-gray: #d6d2c4;
+$ut-slate: #9cadb7;
+$ut-blue: #005f86;
+$ut-teal: #00a9b7;
+$ut-green: #579d42;
+$ut-light-green: #a6cd57;
+
+// UMAC slide guidance: dark text on light backgrounds, left-aligned, large type
+$body-bg: #ffffff;
+$body-color: $ut-charcoal;
+$link-color: $ut-blue;
+$selection-bg: $ut-warm-gray;
+
+$font-family-sans-serif: "Libre Franklin", Arial, sans-serif;
+$presentation-font-size-root: 36px;
+$presentation-line-height: 1.35;
+$presentation-slide-text-align: left;
+$presentation-title-slide-text-align: left;
+
+$presentation-heading-font: $font-family-sans-serif;
+$presentation-heading-color: $ut-charcoal;
+$presentation-heading-font-weight: 700;
+$presentation-heading-text-transform: none;
+$presentation-heading-letter-spacing: normal;
+$presentation-heading-line-height: 1.15;
+$presentation-h1-font-size: 2.1em;
+$presentation-h2-font-size: 1.45em;
+$presentation-h3-font-size: 1.1em;
+
+/*-- scss:rules --*/
+
+// Slide titles: charcoal text over a short burnt-orange rule
+.reveal h2 {
+  margin-bottom: 0.7em;
+
+  &::after {
+    content: "";
+    display: block;
+    width: 2.5em;
+    height: 0.16em;
+    margin-top: 0.3em;
+    background: $ut-burnt-orange;
+  }
+}
+
+.reveal ul,
+.reveal ol {
+  display: block;
+  margin-left: 1.1em;
+}
+
+.reveal li {
+  margin-bottom: 0.35em;
+}
+
+.reveal ul li::marker {
+  color: $ut-burnt-orange;
+}
+
+// Title slide: burnt-orange band across the top
+.reveal .slides section.quarto-title-block {
+  border-top: 0.45em solid $ut-burnt-orange;
+  padding-top: 1.6em;
+
+  .title {
+    font-size: 2.1em;
+    color: $ut-charcoal;
+  }
+
+  .subtitle {
+    font-size: 1.1em;
+    font-weight: 400;
+    color: $ut-burnt-orange;
+    margin-top: 0.3em;
+  }
+
+  .quarto-title-authors {
+    justify-content: flex-start;
+    margin-top: 1.5em;
+  }
+
+  .quarto-title-author {
+    padding-left: 0;
+  }
+
+  .quarto-title-affiliation,
+  .date {
+    font-size: 0.75em;
+    color: $ut-charcoal;
+  }
+}
+
+// Section dividers: `# Title {.section-divider background-color="#bf5700"}`
+.reveal .slides section.section-divider h1 {
+  color: #ffffff;
+  margin-top: 2.2em;
+}
+
+// Short takeaway box for the one point people should remember from a slide
+.reveal .takeaway {
+  margin-top: 0.8em;
+  padding: 0.5em 0.8em;
+  border-left: 0.25em solid $ut-burnt-orange;
+  background: rgba($ut-warm-gray, 0.35);
+  font-weight: 600;
+}
+
+.reveal .muted {
+  color: lighten($ut-charcoal, 15%);
+  font-size: 0.5em;
+}
+
+// Tables: clean rules, charcoal header, no zebra noise
+.reveal table {
+  font-size: 0.68em;
+  border-collapse: collapse;
+
+  th {
+    border-bottom: 3px solid $ut-charcoal;
+    text-align: left;
+  }
+
+  td {
+    border-bottom: 1px solid $ut-warm-gray;
+    vertical-align: top;
+  }
+}
+
+.reveal .yes { color: $ut-green; font-weight: 700; }
+.reveal .no  { color: $ut-burnt-orange; font-weight: 700; }
+
+.reveal .footer,
+.reveal .slide-number {
+  color: $ut-charcoal;
+  font-size: 0.45em;
+}
+
+// Keep footer and slide number readable on burnt-orange section dividers
+.reveal.has-dark-background .footer,
+.reveal.has-dark-background .slide-number {
+  color: #ffffff;
+}
+
+.reveal .progress {
+  color: $ut-burnt-orange;
+}
