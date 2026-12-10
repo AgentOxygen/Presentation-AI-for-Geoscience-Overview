@@ -281,6 +281,43 @@ $flow-border: 3px;
   }
 }
 
+// Numbered cards in a row: `::: goals` wrapping an ordered list
+.reveal .goals {
+  margin-top: 1.4em;
+
+  ol {
+    counter-reset: goal;
+    list-style: none;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(0, 1fr));
+    grid-auto-flow: column;
+    gap: 0.9em;
+    margin: 0;
+    padding: 0;
+  }
+
+  li {
+    counter-increment: goal;
+    margin: 0;
+    padding: 0.6em 0.8em 0.8em;
+    border: 3px solid $ut-charcoal;
+    border-top: 0.35em solid $ut-burnt-orange;
+    border-radius: 6px;
+    font-size: 0.9em;
+    font-weight: 600;
+    line-height: 1.25;
+
+    &::before {
+      content: counter(goal, decimal-leading-zero);
+      display: block;
+      margin-bottom: 0.35em;
+      color: $ut-burnt-orange;
+      font-size: 1.6em;
+      font-weight: 700;
+    }
+  }
+}
+
 // Stand-in for a diagram or screenshot that hasn't been made yet
 .reveal .placeholder {
   display: flex;

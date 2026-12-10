@@ -79,3 +79,13 @@ date-format: "MMMM D, YYYY"
 ::: notes
 Notes (empty)
 :::
+
+## Goals
+
+::: goals
+1. Provide an Overview of the AI Landscape
+2. Briefly Explain how Large-Language Models work
+3. Highlight UT AI Resources and Guidance
+:::
+
+## AI Hierarchy and Acronyms
