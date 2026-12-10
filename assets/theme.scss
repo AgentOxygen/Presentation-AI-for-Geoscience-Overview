@@ -422,6 +422,65 @@ $flow-border: 3px;
   }
 }
 
+// Timeline (inline SVG): dots on an axis, labels alternating above and below.
+// Dot and year colors reuse the onion diagram's ring colors.
+.reveal svg.timeline {
+  display: block;
+  width: 100%;
+  margin-top: 0.3em;
+
+  .axis {
+    stroke: $ut-charcoal;
+    stroke-width: 3;
+  }
+
+  .stem {
+    stroke: $ut-charcoal;
+    stroke-width: 2;
+  }
+
+  .dot {
+    stroke: #ffffff;
+    stroke-width: 3;
+  }
+
+  .dot.ring-1 { fill: darken($ut-warm-gray, 15%); }
+  .dot.ring-2 { fill: $ut-slate; }
+  .dot.ring-3 { fill: $ut-blue; }
+  .dot.ring-4 { fill: $ut-burnt-orange; }
+
+  .label {
+    text-anchor: middle;
+    font-size: 20px;
+    fill: $ut-charcoal;
+  }
+
+  .year {
+    font-size: 26px;
+    font-weight: 700;
+    fill: $ut-charcoal;
+  }
+
+  .year.ring-4 {
+    fill: $ut-burnt-orange;
+  }
+
+  .label.final {
+    font-weight: 700;
+  }
+
+  .cite {
+    font-size: 15px;
+    fill: $ut-blue;
+  }
+
+  .legend {
+    font-size: 17px;
+    font-weight: 600;
+    fill: $ut-charcoal;
+  }
+}
+
 // Stand-in for a diagram or screenshot that hasn't been made yet
 .reveal .placeholder {
   display: flex;
