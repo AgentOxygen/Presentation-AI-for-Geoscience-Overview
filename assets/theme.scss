@@ -114,6 +114,24 @@ $presentation-h3-font-size: 1.1em;
   font-weight: 600;
 }
 
+// Stand-in for a diagram or screenshot that hasn't been made yet
+.reveal .placeholder {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 6em;
+  padding: 0.8em;
+  border: 3px dashed $ut-slate;
+  color: lighten($ut-charcoal, 15%);
+  font-size: 0.6em;
+  text-align: center;
+}
+
+.reveal .column h3 {
+  color: $ut-burnt-orange;
+  margin-bottom: 0.4em;
+}
+
 .reveal .muted {
   color: lighten($ut-charcoal, 15%);
   font-size: 0.5em;

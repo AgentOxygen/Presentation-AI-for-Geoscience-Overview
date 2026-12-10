@@ -23,7 +23,9 @@ quarto render       # build the static site into _site/
 
 Slide conventions:
 
-- Speaker notes go in a `::: notes` block. They're shown only in speaker view.
+- Speaker notes go in a `::: notes` block. They're shown only in speaker view. Each slide's notes start with `[start time → target minutes]`, and the section timing plan is in the comments at the top of `index.qmd`.
+- To hide a slide without deleting it (like the demo slot), add `{visibility="hidden"}` to its heading.
+- Use `::: placeholder` for a diagram or screenshot that hasn't been made yet.
 - Use a `::: takeaway` block for the one point people should remember from a slide.
 - For section dividers, write `# Title {.section-divider background-color="#bf5700"}`.
 - For source lines and fine print, use `[text]{.muted}`.
