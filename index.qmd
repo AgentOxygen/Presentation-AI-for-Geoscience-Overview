@@ -89,3 +89,84 @@ Notes (empty)
 :::
 
 ## AI Hierarchy and Acronyms
+
+```{=html}
+<!-- Onion diagram with callouts. Each step is a ring (left) plus its callout box (right);
+     the slide opens on AI, and each click overlays the next ring together with its box
+     (same data-fragment-index). Edit the <text> labels and quotes freely; each ring's size
+     is "A rx,ry" in its path; quote lines don't wrap, so keep each under ~44 characters. -->
+<svg class="onion" viewBox="0 0 1200 500" role="img"
+     aria-label="Nested half rings: Artificial Intelligence contains Machine Learning, which contains Deep Learning, which contains Large Language Models. Each ring has a box with a definition from Stanford HAI and common examples.">
+  <!-- AI -->
+  <g>
+    <g transform="translate(0,120) scale(1.15)">
+      <path class="ring-1" d="M5,325 A275,320 0 0 1 555,325 Z"/>
+      <text class="ring-1" x="280" y="44"><tspan class="acro">AI</tspan><tspan class="full" x="280" dy="22">Artificial Intelligence</tspan></text>
+    </g>
+    <g class="callout">
+      <line x1="488" y1="228" x2="680" y2="48"/>
+      <circle cx="488" cy="228" r="6"/>
+      <rect class="box" x="680" y="2" width="516" height="92"/>
+      <rect class="stripe ring-1" x="680" y="2" width="10" height="92"/>
+      <rect class="frame" x="680" y="2" width="516" height="92"/>
+      <text x="708" y="32"><tspan class="quote">“The science and engineering of making</tspan><tspan class="quote" x="708" dy="25">intelligent machines”</tspan><tspan class="ex" x="708" dy="28">Chess computers · GPS route finding</tspan></text>
+    </g>
+  </g>
+  <!-- ML -->
+  <g class="fragment" data-fragment-index="1">
+    <g transform="translate(0,120) scale(1.15)">
+      <path class="ring-2" d="M52,325 A228,245 0 0 1 508,325 Z"/>
+      <text class="ring-2" x="280" y="119"><tspan class="acro">ML</tspan><tspan class="full" x="280" dy="22">Machine Learning</tspan></text>
+    </g>
+    <g class="callout">
+      <line x1="467" y1="306" x2="680" y2="150"/>
+      <circle cx="467" cy="306" r="6"/>
+      <rect class="box" x="680" y="104" width="516" height="92"/>
+      <rect class="stripe ring-2" x="680" y="104" width="10" height="92"/>
+      <rect class="frame" x="680" y="104" width="516" height="92"/>
+      <text x="708" y="134"><tspan class="quote">“…learn patterns and make decisions from data</tspan><tspan class="quote" x="708" dy="25">without being explicitly programmed…”</tspan><tspan class="ex" x="708" dy="28">Netflix/Spotify algorithms · Spam detection</tspan></text>
+    </g>
+  </g>
+  <!-- DL -->
+  <g class="fragment" data-fragment-index="2">
+    <g transform="translate(0,120) scale(1.15)">
+      <path class="ring-3" d="M100,325 A180,170 0 0 1 460,325 Z"/>
+      <text class="ring-3" x="280" y="194"><tspan class="acro">DL</tspan><tspan class="full" x="280" dy="22">Deep Learning</tspan></text>
+    </g>
+    <g class="callout">
+      <line x1="437" y1="379" x2="680" y2="252"/>
+      <circle cx="437" cy="379" r="6"/>
+      <rect class="box" x="680" y="206" width="516" height="92"/>
+      <rect class="stripe ring-3" x="680" y="206" width="10" height="92"/>
+      <rect class="frame" x="680" y="206" width="516" height="92"/>
+      <text x="708" y="236"><tspan class="quote">“Uses large multi-layer neural networks</tspan><tspan class="quote" x="708" dy="25">to automatically learn complex patterns…”</tspan><tspan class="ex" x="708" dy="28">Face ID · Self Driving · Object Detection</tspan></text>
+    </g>
+  </g>
+  <!-- LLM -->
+  <g class="fragment" data-fragment-index="3">
+    <g transform="translate(0,120) scale(1.15)">
+      <path class="ring-4" d="M150,325 A130,92 0 0 1 410,325 Z"/>
+      <text class="ring-4" x="280" y="281"><tspan class="acro">LLM</tspan><tspan class="full" x="280" dy="23">Large Language Models</tspan></text>
+    </g>
+    <g class="callout">
+      <line x1="385" y1="421" x2="680" y2="354"/>
+      <circle cx="385" cy="421" r="6"/>
+      <rect class="box" x="680" y="308" width="516" height="92"/>
+      <rect class="stripe ring-4" x="680" y="308" width="10" height="92"/>
+      <rect class="frame" x="680" y="308" width="516" height="92"/>
+      <text x="708" y="338"><tspan class="quote">“Trained on massive amounts of text data to</tspan><tspan class="quote" x="708" dy="25">understand and generate human-like language”</tspan><tspan class="ex" x="708" dy="28">ChatGPT · Claude · Gemini · Copilot</tspan></text>
+    </g>
+  </g>
+  <!-- Source: Stanford HAI logo (top left) and formal citation (bottom right) -->
+  <a href="https://hai.stanford.edu/ai-definitions" target="_blank"><image href="assets/img/logos/stanford-hai.svg" x="2" y="4" width="221" height="50"/></a>
+  <g class="source">
+    <text x="1196" y="470">Definitions: Stanford Institute for Human-Centered Artificial Intelligence (HAI).</text>
+    <text x="1196" y="484">(n.d.). <tspan font-style="italic">Artificial intelligence glossary</tspan>. Stanford University.</text>
+    <text x="1196" y="498">Retrieved December 10, 2026, from <a href="https://hai.stanford.edu/ai-definitions" target="_blank"><tspan class="link">hai.stanford.edu/ai-definitions</tspan></a></text>
+  </g>
+</svg>
+```
+
+
+::: notes
+:::

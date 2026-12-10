@@ -318,6 +318,110 @@ $flow-border: 3px;
   }
 }
 
+// Onion diagram (inline SVG): rings from outermost (.ring-1) to innermost
+.reveal svg.onion {
+  display: block;
+  width: 100%;
+  margin-top: 0.3em;
+
+  path {
+    stroke: #ffffff;
+    stroke-width: 3;
+    stroke-linejoin: round;
+  }
+
+  path.ring-1 { fill: rgba($ut-warm-gray, 0.6); }
+  path.ring-2 { fill: $ut-slate; }
+  path.ring-3 { fill: $ut-blue; }
+  path.ring-4 { fill: $ut-burnt-orange; }
+
+  text {
+    text-anchor: middle;
+    fill: $ut-charcoal;
+  }
+
+  text.ring-3,
+  text.ring-4 {
+    fill: #ffffff;
+  }
+
+  .acro {
+    font-size: 34px;
+    font-weight: 700;
+  }
+
+  .full {
+    font-size: 19px;
+    font-weight: 600;
+  }
+
+  // Callouts: a leader line from a dot in a ring to a box of examples
+  .callout {
+    line {
+      stroke: $ut-charcoal;
+      stroke-width: 2.5;
+    }
+
+    circle {
+      fill: $ut-charcoal;
+      stroke: #ffffff;
+      stroke-width: 2.5;
+    }
+
+    // Box fill, then the color stripe, then the border on top of both
+    rect.box {
+      fill: #ffffff;
+    }
+
+    rect.frame {
+      fill: none;
+      stroke: $ut-charcoal;
+      stroke-width: 2.5;
+    }
+
+    rect.stripe.ring-1 { fill: $ut-warm-gray; }
+    rect.stripe.ring-2 { fill: $ut-slate; }
+    rect.stripe.ring-3 { fill: $ut-blue; }
+    rect.stripe.ring-4 { fill: $ut-burnt-orange; }
+
+    text {
+      text-anchor: start;
+    }
+
+    .head {
+      font-size: 22px;
+      font-weight: 700;
+    }
+
+    .ex {
+      font-size: 20px;
+      font-weight: 400;
+    }
+
+    .quote {
+      font-size: 20px;
+      font-weight: 700;
+    }
+
+    .cite {
+      font-size: 15px;
+      font-weight: 400;
+      fill: $ut-blue;
+    }
+  }
+
+  // Source citation inside the drawing
+  .source text {
+    text-anchor: end;
+    font-size: 12px;
+    fill: lighten($ut-charcoal, 15%);
+  }
+
+  .source .link {
+    fill: $ut-blue;
+  }
+}
+
 // Stand-in for a diagram or screenshot that hasn't been made yet
 .reveal .placeholder {
   display: flex;
