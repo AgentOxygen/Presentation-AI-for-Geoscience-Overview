@@ -2,7 +2,80 @@
 title: "AI in Geoscience"
 subtitle: "An introduction for the Jackson School community"
 author:
-  - name: "Speaker Name"  # TODO: presenter name and title
-    affiliation: "Jackson School of Geosciences, The University of Texas at Austin"
-# date: "2027-01-15"  # TODO: session date (YYYY-MM-DD)
+  - name: "Cameron Cummins"
+    affiliation: "Computational Geoscientist, DEPS"
+date: "2026-12-14"
+date-format: "MMMM D, YYYY"
 ---
+
+## About me
+
+::::: flow
+:::: flow-step
+::: flow-head
+[2023 · Undergraduate Degree]{.flow-year}
+**B.S., Computational Engineering**
+[Cockrell School of Engineering]{.flow-sub}
+:::
+
+::: flow-body
+- Engineering physics and design
+- Numerical modeling
+- High-performance software
+:::
+
+::: flow-media
+[![TACC](assets/img/logos/tacc.svg){.nostretch} ![GitHub](assets/img/logos/github.svg){.nostretch}]{.flow-logos}
+
+![](assets/img/eerc.jpg){.nostretch fig-alt="The Engineering Education and Research Center (EERC) building"}
+:::
+::::
+
+:::: flow-step
+::: flow-head
+[2025 · Graduate Degree]{.flow-year}
+**M.S., Geoscience**
+[Jackson School of Geosciences]{.flow-sub}
+["A novel high performance tool to quantify heatwave metrics across large parameter spaces"]{.flow-note}
+:::
+
+::: flow-body
+- Climate science and modeling
+- Data engineering in geoscience
+
+::: flow-links
+[Cummins & Persad (2026), *JOSS*](https://joss.theoj.org/papers/10.21105/joss.08111)\
+[Persad et al. (2025), *ERL*](https://iopscience.iop.org/article/10.1088/1748-9326/addee0/pdf)
+:::
+:::
+
+::: flow-media
+[![JOSS](assets/img/logos/joss.png){.nostretch} ![Python](assets/img/logos/python.svg){.nostretch}]{.flow-logos}
+
+![](assets/img/erl_figure.jpg){.nostretch fig-alt="Figure from the ERL paper: global-mean heatwave frequency under different climate forcings, and maps of aerosol-driven change in heatwave frequency"}
+:::
+::::
+
+:::: {.flow-step .current}
+::: flow-head
+[2025 · Staff Hire]{.flow-year}
+**Computational Geoscientist**
+[Department of Earth and Planetary Sciences]{.flow-sub}
+:::
+
+::: flow-body
+- Build big data pipelines and open-source software projects
+- Deploy large simulations on TACC supercomputers
+- Develop interactive visualizations ([AutoTerm](https://autotermlab.github.io/web-view/), [Hydroviewer](https://persadaeroclimatelab.github.io/hydroviewer/))
+:::
+
+::: flow-media
+![](assets/img/hydroviewer-globe.webp){.nostretch fig-alt="Slowly rotating HydroViewer globe showing climate model data"}
+:::
+::::
+:::::
+
+
+::: notes
+Notes (empty)
+:::

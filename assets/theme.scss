@@ -66,12 +66,19 @@ $presentation-h3-font-size: 1.1em;
   color: $ut-burnt-orange;
 }
 
-// Title slide: burnt-orange band across the top
+// Title slide: JSG lockup, then a burnt-orange band above the title.
+// JSG brand standards: the shield spans the full lockup height, so keep
+// clear space >= logo height above/below and shield height >= 50px.
 .reveal .slides section.quarto-title-block {
-  border-top: 0.45em solid $ut-burnt-orange;
-  padding-top: 1.6em;
+  .title-logo {
+    display: block;
+    height: 72px;
+    margin: 0 0 80px 0;
+  }
 
   .title {
+    border-top: 16px solid $ut-burnt-orange;
+    padding-top: 0.5em;
     font-size: 2.1em;
     color: $ut-charcoal;
   }
@@ -112,6 +119,166 @@ $presentation-h3-font-size: 1.1em;
   border-left: 0.25em solid $ut-burnt-orange;
   background: rgba($ut-warm-gray, 0.35);
   font-weight: 600;
+}
+
+// Vertical box-flow diagram: `::::: flow` wrapping `:::: flow-step` boxes.
+// Each box can be split into `::: flow-head` (left) and `::: flow-body`
+// (right); a box without them is a plain single block. Arrows between boxes
+// are drawn in CSS; add `.current` to highlight a step.
+$flow-gap: 1.3em;
+$flow-border: 3px;
+
+.reveal .flow {
+  display: flex;
+  flex-direction: column;
+  font-size: 0.58em;
+  line-height: 1.3;
+
+  .flow-step {
+    position: relative;
+    padding: 0.55em 0.9em;
+    border: $flow-border solid $ut-charcoal;
+    border-radius: 6px;
+    background: #ffffff;
+
+    &:has(> .flow-head) {
+      display: grid;
+      grid-template-columns: 38% 1fr;
+      column-gap: 1.2em;
+    }
+
+    // Optional third column for a small image or animation
+    &:has(> .flow-media) {
+      grid-template-columns: 38% 1fr auto;
+    }
+
+    p {
+      margin: 0;
+    }
+
+    ul {
+      margin: 0 0 0 1em;
+    }
+
+    li {
+      margin-bottom: 0.1em;
+    }
+
+    + .flow-step {
+      margin-top: $flow-gap;
+
+      // Arrow shaft, aligned under the head column
+      &::before {
+        content: "";
+        position: absolute;
+        left: 2.4em;
+        top: calc(-#{$flow-gap} - #{$flow-border});
+        width: $flow-border;
+        height: $flow-gap * 0.55;
+        transform: translateX(-50%);
+        background: $ut-charcoal;
+      }
+
+      // Arrow head
+      &::after {
+        content: "";
+        position: absolute;
+        left: 2.4em;
+        top: calc(-#{$flow-gap * 0.45} - #{$flow-border});
+        transform: translateX(-50%);
+        border-left: 0.4em solid transparent;
+        border-right: 0.4em solid transparent;
+        border-top: $flow-gap * 0.45 solid $ut-charcoal;
+      }
+    }
+
+    &.current {
+      border-color: $ut-burnt-orange;
+      background: rgba($ut-burnt-orange, 0.06);
+    }
+  }
+
+  .flow-head {
+    strong {
+      font-size: 1.1em;
+    }
+  }
+
+  .flow-year {
+    display: block;
+    color: $ut-burnt-orange;
+    font-weight: 700;
+    font-size: 0.85em;
+    letter-spacing: 0.02em;
+  }
+
+  .flow-sub {
+    display: block;
+    color: lighten($ut-charcoal, 15%);
+  }
+
+  .flow-note {
+    display: block;
+    margin-top: 0.2em;
+    font-size: 0.85em;
+    font-style: italic;
+    color: lighten($ut-charcoal, 15%);
+  }
+
+  // Right-hand column: an image, optionally with a stack of logos to its left
+  .flow-media {
+    align-self: center;
+    display: flex;
+    align-items: center;
+    gap: 0.9em;
+
+    .flow-logos {
+      flex-direction: column;
+      flex-wrap: nowrap;
+      gap: 0.6em;
+      margin-top: 0;
+
+      // Logos of any shape share one box: wide ones fit the width,
+      // tall ones the height
+      img {
+        width: 6em;
+        height: 1.6em;
+        object-fit: contain;
+      }
+    }
+
+    p {
+      margin: 0;
+    }
+
+    img {
+      display: block;
+      height: 5.5em;
+      width: auto;
+      margin: -0.3em 0;
+    }
+  }
+
+  // A row of small logos under a box's bullets; logos can be links
+  .flow-logos {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.4em 1em;
+    margin-top: 0.4em;
+
+    img {
+      display: block;
+      height: 1.5em;
+      width: auto;
+      margin: 0;
+    }
+  }
+
+  .flow-links {
+    margin-top: 0.25em;
+    font-size: 0.9em;
+  }
 }
 
 // Stand-in for a diagram or screenshot that hasn't been made yet

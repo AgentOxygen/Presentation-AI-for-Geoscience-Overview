@@ -3,6 +3,8 @@ project:
   output-dir: _site
   render:
     - index.qmd
+  resources:
+    - assets/img/
 
 lang: en
 
@@ -23,7 +25,7 @@ format:
     progress: true
     preview-links: false
     footer: "Jackson School of Geosciences · AI in Geoscience"
-    # Add the official JSG lockup once UMAC/JSG Communications provides it.
-    # UMAC rules: do not recreate or modify CSU marks.
-    # logo: assets/img/jsg-lockup.svg
+    # Title slide with the official JSG lockup (only on the title slide)
+    template-partials:
+      - assets/title-slide.html
     pdf-separate-fragments: false
