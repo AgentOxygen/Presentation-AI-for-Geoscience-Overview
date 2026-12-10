@@ -236,3 +236,22 @@ Notes (empty)
 - 2022–23: ChatGPT (Nov 2022), Claude (Mar 2023), Gemini (Dec 2023).
 - Spacing is not to scale: 2012–2023 packs four milestones into about a decade.
 :::
+
+## LLMs are Rapidly Advancing
+
+::: chart
+![](assets/img/HLE_plot.png){.nostretch fig-alt="Benchmark Radar chart of Humanity's Last Exam scores by model release date, March 2023 to August 2026. The best reported score climbs from about 1 percent to 55.47 percent, with most of the rise after late 2024."}
+:::
+
+::: source-note
+Chart: Benchmark Radar, *Humanity's Last Exam* (scores from Artificial Analysis), accessed December 10, 2026.\
+Wu, K., et al. (2026). *Benchmark Radar: A living database and search engine for AI benchmarks and evaluation*. arXiv:2609.11115. [github.com/ktwu01/benchmark-radar](https://github.com/ktwu01/benchmark-radar)
+:::
+
+::: notes
+- Humanity's Last Exam (HLE): a benchmark of very hard, expert-written questions across many fields, designed to be difficult for frontier models.
+- Each dot is a model, placed by release date; the line tracks the best score so far.
+- Full citation: Wu, K., Zhang, W., Zhou, J., Han, P., Bao, Q., Shang, E., Wang, J., Wang, J., Xu, W., Lu, S., Li, Y., Mizrahi Celekli, R., Ravshanov, L., Bian, Y., Han, X., & Shi, L. (2026). Benchmark Radar: A living database and search engine for AI benchmarks and evaluation. arXiv:2609.11115. https://arxiv.org/abs/2609.11115
+- Tool: https://benchmark-radar.org/benchmarks/artificial-analysis-humanitys-last-exam/ (code: https://github.com/ktwu01/benchmark-radar)
+:::
+

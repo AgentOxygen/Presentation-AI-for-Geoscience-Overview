@@ -481,6 +481,34 @@ $flow-border: 3px;
   }
 }
 
+// A single chart image, centered and sized to leave room for a source note
+.reveal .chart {
+  p {
+    margin: 0;
+  }
+
+  img {
+    display: block;
+    height: 14em;
+    width: auto;
+    max-width: 100%;
+    margin: 0 auto;
+  }
+}
+
+// Small right-aligned source citation under a chart or figure
+.reveal .source-note {
+  margin-top: 0.4em;
+  font-size: 0.4em;
+  line-height: 1.35;
+  text-align: right;
+  color: lighten($ut-charcoal, 15%);
+
+  p {
+    margin: 0;
+  }
+}
+
 // Stand-in for a diagram or screenshot that hasn't been made yet
 .reveal .placeholder {
   display: flex;
