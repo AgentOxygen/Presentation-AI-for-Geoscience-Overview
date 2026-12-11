@@ -734,6 +734,81 @@ $flow-border: 3px;
   }
 }
 
+// Grid of tool cards (`.tool`: `.name`, `.who`, `.cost`, optional `.warn`);
+// linked cards get an arrow, and `.tools-hint` tells viewers they can click
+.reveal .tools-hint {
+  margin: 0.3em 0 0;
+  font-size: 0.5em;
+  color: lighten($ut-charcoal, 15%);
+}
+
+.reveal .tools {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.4em;
+  margin-top: 0.3em;
+  font-size: 0.6em;
+
+  .tool {
+    display: block;
+    padding: 0.5em 0.7em;
+    border-top: 0.25em solid $ut-burnt-orange;
+    background: rgba($ut-warm-gray, 0.35);
+    color: $ut-charcoal;
+    text-decoration: none;
+  }
+
+  .tool.more {
+    border-top-color: $ut-slate;
+
+    .who {
+      font-size: 0.85em;
+    }
+  }
+
+  a.tool .name::after {
+    content: "\00a0↗";
+    color: $ut-burnt-orange;
+  }
+
+  a.tool:hover {
+    background: rgba($ut-warm-gray, 0.6);
+  }
+
+  .name {
+    font-size: 1.15em;
+    font-weight: 700;
+  }
+
+  .who,
+  .cost {
+    color: lighten($ut-charcoal, 15%);
+  }
+
+  .warn {
+    display: inline-block;
+    margin-top: 0.3em;
+    padding: 0 0.4em;
+    background: rgba($alert-red, 0.12);
+    color: $alert-red;
+    font-weight: 600;
+  }
+}
+
+// Two-line data-handling rules under the tool grid
+.reveal .data-rules {
+  margin-top: 0.6em;
+  padding: 0.4em 0.8em;
+  border-left: 0.25em solid $ut-blue;
+  background: rgba($ut-blue, 0.08);
+  font-size: 0.66em;
+
+  ul {
+    margin: 0;
+    padding-left: 1.1em;
+  }
+}
+
 // Small right-aligned source citation under a chart or figure
 .reveal .source-note {
   margin-top: 0.4em;

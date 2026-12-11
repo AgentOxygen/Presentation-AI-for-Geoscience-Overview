@@ -752,7 +752,7 @@ Probabilities are illustrative.
 ```
 
 ::: {.takeaway .fragment fragment-index=9}
-Bottom line: you own every bit of the output, even if it was generated. Knowing what needs scrutiny and what can be relaxed takes practice and careful planning.
+Bottom line: you own every bit of the output, even if it was generated. Knowing what needs scrutiny and what can be relaxed takes practice and careful planning. AI is never a replacement for human expertise.
 :::
 
 ::: notes
@@ -761,4 +761,38 @@ Bottom line: you own every bit of the output, even if it was generated. Knowing 
 - "Most of the time" is the trap: high accuracy makes it easy to stop checking.
 - Tedious work used to give your mind time to rest, and long effort on a problem brought a sense of reward. Hand off the busy work and both can disappear, which can lead to burnout.
 - Bottom line: responsibility stays with you, the author, whether you wrote it or a model did.
+:::
+
+## UT Resources
+
+```{=html}
+<p class="tools-hint">Click a tool to open its page.</p>
+<div class="tools">
+  <a class="tool" href="https://copilot.microsoft.com" target="_blank"><div class="name">Microsoft 365 Copilot Chat</div><div class="who">Students · Faculty · Staff</div><div class="cost">Free</div></a>
+  <a class="tool" href="https://tech.utexas.edu/services/openai-edu/" target="_blank"><div class="name">OpenAI Edu</div><div class="who">Students · Faculty · Staff</div><div class="cost">Free</div></a>
+  <a class="tool" href="https://tech.utexas.edu/services/claude-edu/" target="_blank"><div class="name">Claude Edu</div><div class="who">Students · Faculty · Staff</div><div class="cost">Free</div></a>
+  <a class="tool" href="https://tech.utexas.edu/services/ut-sage/" target="_blank"><div class="name">UT Sage</div><div class="who">Students · Faculty</div><div class="cost">Free · works with Canvas</div></a>
+  <a class="tool" href="https://tech.utexas.edu/services/gemini/" target="_blank"><div class="name">Gemini</div><div class="who">Students</div><div class="cost">Free</div><div class="warn">Published data only</div></a>
+  <div class="tool more"><div class="name">Also available</div><div class="who">Paid licenses: Microsoft 365 Copilot; higher‑use OpenAI Edu and Claude Edu</div><div class="who">Pilot: Forge (through December 2026)</div></div>
+</div>
+```
+
+::: {.data-rules .fragment}
+- **Published** University data: may be used with any AI tool.
+- **Controlled or confidential** data: only UT-managed tools like these, never free or personal accounts.
+- See UT's [Data Classification Standard](https://security.utexas.edu/policies/data_classification)
+:::
+
+::: source-note
+Sources: [tech.utexas.edu/ai](https://tech.utexas.edu/ai) and [tech.utexas.edu/ai/policy](https://tech.utexas.edu/ai/policy/), accessed December 10, 2026.
+:::
+
+::: notes
+- Every tool here is covered by a Data Protection Addendum with the UT System, which is what makes it safe for University data. Personal or free accounts of the same products are not covered.
+- Gemini is offered to students first, and its badge reads "Published data only."
+- Data rule, quoted from the policy page: "Published University information may be used freely with AI tools." "Controlled or confidential University information must be used only with AI tools that are managed by the University."
+- UT's responsible-use principles include "taking responsibility for reviewing the output", which echoes the accountability slide.
+- Training: asynchronous playlists at tech.utexas.edu/services/training/ and live sessions at tech.utexas.edu/events/. Community: UT.AI Studio at tech.utexas.edu/ai/studio/.
+- Data classes, from the UT Information Security Office's Data Classification Standard: Confidential is data protected by federal or state law, UT rules, or contract; Controlled is non-public data that could still be released under the Texas Public Information Act; Published is everything else. https://security.utexas.edu/policies/data_classification
+- Check before presenting: this list was pulled on December 10, 2026 and changes often.
 :::
