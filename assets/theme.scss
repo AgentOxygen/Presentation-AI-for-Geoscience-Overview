@@ -449,6 +449,134 @@ $flow-border: 3px;
   }
 }
 
+// AI table slide (svg.onion.morph): starts as the AI Hierarchy slide's last
+// state; `.formed` (set by assets/table-morph.html) plays three phases:
+// 1. rings fade, labels move into term cells, stripes slide left
+// 2. rows slide left and down to make room for the column heads
+// 3. the common examples move into their own column and the geoscience
+//    column forms on the right
+.reveal svg.onion.morph {
+  $p1: 0s;
+  $p2: 0.9s;
+  $p3: 1.7s;
+  $ease: cubic-bezier(0.45, 0, 0.25, 1);
+
+  .lab {
+    transform: translate(0px, var(--y0)) scale(1.15);
+  }
+
+  .lab text {
+    text-anchor: middle;
+  }
+
+  .term,
+  .col,
+  .heads text {
+    opacity: 0;
+  }
+
+  .col {
+    transform: translateX(40px);
+  }
+
+  .colhead {
+    text-anchor: start;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    fill: $ut-slate;
+  }
+
+  .colhead:first-child {
+    text-anchor: middle;
+  }
+
+  .geo {
+    font-size: 17px;
+  }
+
+  .ex.small {
+    font-size: 16px;
+  }
+
+  &.formed {
+    .fade {
+      opacity: 0;
+      transition: opacity 0.5s $p1;
+    }
+
+    .lab {
+      transform: translate(355.4px, var(--y1)) scale(0.82);
+      transition: transform 0.8s $ease $p1;
+    }
+
+    .lab text {
+      fill: $ut-charcoal;
+      transition: fill 0.5s $p1;
+    }
+
+    .term {
+      opacity: 1;
+      transition: opacity 0.4s 0.3s;
+    }
+
+    .stripe {
+      transform: translateX(-200px);
+      transition: transform 0.6s $ease 0.2s;
+    }
+
+    .row {
+      transform: translate(-478px, 36px);
+      transition: transform 0.7s $ease $p2;
+    }
+
+    .heads .first {
+      opacity: 1;
+      transition: opacity 0.4s $p2 + 0.4s;
+    }
+
+    .q {
+      transform: translateY(12px);
+      transition: transform 0.5s $ease $p3;
+    }
+
+    > .row > .ex {
+      opacity: 0;
+      transform: translateX(40px);
+      transition: opacity 0.3s $p3, transform 0.5s $ease $p3;
+    }
+
+    .col {
+      opacity: 1;
+      transform: none;
+      transition: opacity 0.5s calc(#{$p3} + 0.2s + var(--i) * 0.08s),
+        transform 0.5s $ease calc(#{$p3} + 0.2s + var(--i) * 0.08s);
+    }
+
+    .geo-cell {
+      transition-delay: calc(#{$p3} + 0.5s + var(--i) * 0.08s);
+    }
+
+    .heads text {
+      opacity: 1;
+      transition: opacity 0.4s $p3 + 0.3s;
+    }
+  }
+
+  // Jumping in (or reduced motion) shows the table at once
+  &.instant *,
+  &.instant {
+    transition: none !important;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    * {
+      transition: none !important;
+    }
+  }
+}
+
 // Timeline (inline SVG): dots on an axis, labels alternating above and below.
 // Dot and year colors reuse the onion diagram's ring colors.
 .reveal svg.timeline {

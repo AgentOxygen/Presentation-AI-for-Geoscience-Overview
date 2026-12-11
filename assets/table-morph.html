@@ -1,0 +1,26 @@
+<!-- AI table slide: `svg.morph` opens looking like the previous slide's last
+     state. Arriving from that slide (moving forward) adds `.formed`, which
+     plays the CSS transitions in theme.scss; arriving any other way shows the
+     table at once. -->
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+  document.querySelectorAll("svg.morph").forEach((svg) => {
+    const slide = svg.closest("section");
+
+    function show(play) {
+      svg.classList.add("instant");
+      svg.classList.toggle("formed", !play);
+      svg.getBoundingClientRect();
+      requestAnimationFrame(() => requestAnimationFrame(() => {
+        svg.classList.remove("instant");
+        if (play) svg.classList.add("formed");
+      }));
+    }
+
+    Reveal.on("slidechanged", (e) => {
+      if (e.currentSlide === slide) show(e.previousSlide === slide.previousElementSibling);
+    });
+    Reveal.on("ready", (e) => { if (e.currentSlide === slide) show(false); });
+  });
+});
+</script>

@@ -171,6 +171,108 @@ Notes (empty)
 ::: notes
 :::
 
+## AI Common and Geoscience Examples
+
+```{=html}
+<!-- Continues the AI Hierarchy slide: it opens looking exactly like that slide's last
+     state, then (assets/table-morph.html adds `.formed`) the rings fade, each ring label
+     moves into a term cell at the left of its box (the color stripe moves with it), the
+     rows slide left, and columns of common and geoscience examples form on the right.
+     Each click then reveals one level's geoscience example. Row geometry is in the
+     viewBox; the label and row moves are in theme.scss (svg.onion.morph). -->
+<svg class="onion morph" viewBox="0 0 1200 500" role="img"
+     aria-label="Table of AI levels: Artificial Intelligence, Machine Learning, Deep Learning and Large Language Models, each with a definition from Stanford HAI, common examples and geoscience examples from UT Austin.">
+  <g class="fade">
+    <g transform="translate(0,120) scale(1.15)">
+      <path class="ring-1" d="M5,325 A275,320 0 0 1 555,325 Z"/>
+      <path class="ring-2" d="M52,325 A228,245 0 0 1 508,325 Z"/>
+      <path class="ring-3" d="M100,325 A180,170 0 0 1 460,325 Z"/>
+      <path class="ring-4" d="M150,325 A130,92 0 0 1 410,325 Z"/>
+    </g>
+    <g class="callout">
+      <line x1="488" y1="228" x2="680" y2="48"/><circle cx="488" cy="228" r="6"/>
+      <line x1="467" y1="306" x2="680" y2="150"/><circle cx="467" cy="306" r="6"/>
+      <line x1="437" y1="379" x2="680" y2="252"/><circle cx="437" cy="379" r="6"/>
+      <line x1="385" y1="421" x2="680" y2="354"/><circle cx="385" cy="421" r="6"/>
+    </g>
+    <image href="assets/img/logos/stanford-hai.svg" x="2" y="4" width="221" height="50"/>
+  </g>
+  <g class="heads">
+    <text class="colhead first" x="102" y="26">Term</text>
+    <text class="colhead first" x="230" y="26">Definition</text>
+    <text class="colhead" x="736" y="26">Common examples</text>
+    <text class="colhead" x="916" y="26">Geoscience examples</text>
+  </g>
+  <!-- AI -->
+  <g class="callout row" style="--i:0">
+    <rect class="box term" x="480" y="2" width="200" height="92"/>
+    <rect class="box" x="680" y="2" width="516" height="92"/>
+    <rect class="stripe ring-1" x="680" y="2" width="10" height="92"/>
+    <rect class="frame term" x="480" y="2" width="200" height="92"/>
+    <rect class="frame" x="680" y="2" width="516" height="92"/>
+    <g class="lab" style="--y0:170.6px; --y1:47px"><text class="ring-1" x="280" y="0"><tspan class="acro">AI</tspan><tspan class="full" x="280" dy="22">Artificial Intelligence</tspan></text></g>
+    <text class="q" x="708" y="32"><tspan class="quote">“The science and engineering of making</tspan><tspan class="quote" x="708" dy="25">intelligent machines”</tspan></text>
+    <text class="ex" x="708" y="85">Chess computers · GPS route finding</text>
+    <g class="col common"><rect class="box" x="1196" y="2" width="180" height="92"/><rect class="frame" x="1196" y="2" width="180" height="92"/><text class="ex small"><tspan x="1214" y="42">Chess computers</tspan><tspan x="1214" dy="22">GPS route finding</tspan></text></g>
+    <g class="col geo-cell"><rect class="box" x="1376" y="2" width="300" height="92"/><rect class="frame" x="1376" y="2" width="300" height="92"/></g>
+    <g class="fragment" data-fragment-index="1"><text class="geo" x="1394" y="32"><tspan>Genetic algorithms find rock</tspan><tspan x="1394" dy="22">layers that fit seismic data</tspan><tspan class="cite" x="1394" dy="25">Stoffa &amp; Sen, UTIG (1991)</tspan></text></g>
+  </g>
+  <!-- ML -->
+  <g class="callout row" style="--i:1">
+    <rect class="box term" x="480" y="104" width="200" height="92"/>
+    <rect class="box" x="680" y="104" width="516" height="92"/>
+    <rect class="stripe ring-2" x="680" y="104" width="10" height="92"/>
+    <rect class="frame term" x="480" y="104" width="200" height="92"/>
+    <rect class="frame" x="680" y="104" width="516" height="92"/>
+    <g class="lab" style="--y0:256.85px; --y1:149px"><text class="ring-2" x="280" y="0"><tspan class="acro">ML</tspan><tspan class="full" x="280" dy="22">Machine Learning</tspan></text></g>
+    <text class="q" x="708" y="134"><tspan class="quote">“…learn patterns and make decisions from data</tspan><tspan class="quote" x="708" dy="25">without being explicitly programmed…”</tspan></text>
+    <text class="ex" x="708" y="187">Netflix/Spotify algorithms · Spam detection</text>
+    <g class="col common"><rect class="box" x="1196" y="104" width="180" height="92"/><rect class="frame" x="1196" y="104" width="180" height="92"/><text class="ex small"><tspan x="1214" y="144">Netflix/Spotify picks</tspan><tspan x="1214" dy="22">Spam detection</tspan></text></g>
+    <g class="col geo-cell"><rect class="box" x="1376" y="104" width="300" height="92"/><rect class="frame" x="1376" y="104" width="300" height="92"/></g>
+    <g class="fragment" data-fragment-index="2"><text class="geo" x="1394" y="134"><tspan>Kriging downscales climate</tspan><tspan x="1394" dy="22">models to 1 km for SE Texas</tspan><tspan class="cite" x="1394" dy="25">Nduka &amp; Persad, UT Austin (2025)</tspan></text></g>
+  </g>
+  <!-- DL -->
+  <g class="callout row" style="--i:2">
+    <rect class="box term" x="480" y="206" width="200" height="92"/>
+    <rect class="box" x="680" y="206" width="516" height="92"/>
+    <rect class="stripe ring-3" x="680" y="206" width="10" height="92"/>
+    <rect class="frame term" x="480" y="206" width="200" height="92"/>
+    <rect class="frame" x="680" y="206" width="516" height="92"/>
+    <g class="lab" style="--y0:343.1px; --y1:251px"><text class="ring-3" x="280" y="0"><tspan class="acro">DL</tspan><tspan class="full" x="280" dy="22">Deep Learning</tspan></text></g>
+    <text class="q" x="708" y="236"><tspan class="quote">“Uses large multi-layer neural networks</tspan><tspan class="quote" x="708" dy="25">to automatically learn complex patterns…”</tspan></text>
+    <text class="ex" x="708" y="289">Face ID · Self Driving · Object Detection</text>
+    <g class="col common"><rect class="box" x="1196" y="206" width="180" height="92"/><rect class="frame" x="1196" y="206" width="180" height="92"/><text class="ex small"><tspan x="1214" y="235">Face ID</tspan><tspan x="1214" dy="22">Self-driving cars</tspan><tspan x="1214" dy="22">Object detection</tspan></text></g>
+    <g class="col geo-cell"><rect class="box" x="1376" y="206" width="300" height="92"/><rect class="frame" x="1376" y="206" width="300" height="92"/></g>
+    <g class="fragment" data-fragment-index="3"><text class="geo" x="1394" y="236"><tspan>segmenteverygrain outlines</tspan><tspan x="1394" dy="22">every grain in sediment photos</tspan><tspan class="cite" x="1394" dy="25">Sylvester et al., BEG (2025)</tspan></text></g>
+  </g>
+  <!-- LLM -->
+  <g class="callout row" style="--i:3">
+    <rect class="box term" x="480" y="308" width="200" height="92"/>
+    <rect class="box" x="680" y="308" width="516" height="92"/>
+    <rect class="stripe ring-4" x="680" y="308" width="10" height="92"/>
+    <rect class="frame term" x="480" y="308" width="200" height="92"/>
+    <rect class="frame" x="680" y="308" width="516" height="92"/>
+    <g class="lab" style="--y0:443.15px; --y1:353px"><text class="ring-4" x="280" y="0"><tspan class="acro">LLM</tspan><tspan class="full" x="280" dy="23">Large Language Models</tspan></text></g>
+    <text class="q" x="708" y="338"><tspan class="quote">“Trained on massive amounts of text data to</tspan><tspan class="quote" x="708" dy="25">understand and generate human-like language”</tspan></text>
+    <text class="ex" x="708" y="391">ChatGPT · Claude · Gemini · Copilot</text>
+    <g class="col common"><rect class="box" x="1196" y="308" width="180" height="92"/><rect class="frame" x="1196" y="308" width="180" height="92"/><text class="ex small"><tspan x="1214" y="348">ChatGPT · Claude</tspan><tspan x="1214" dy="22">Gemini · Copilot</tspan></text></g>
+    <g class="col geo-cell"><rect class="box" x="1376" y="308" width="300" height="92"/><rect class="frame" x="1376" y="308" width="300" height="92"/></g>
+  </g>
+  <g class="source">
+    <text x="1196" y="470">Definitions: Stanford Institute for Human-Centered Artificial Intelligence (HAI).</text>
+    <text x="1196" y="484">(n.d.). <tspan font-style="italic">Artificial intelligence glossary</tspan>. Stanford University.</text>
+    <text x="1196" y="498">Retrieved December 10, 2026, from <a href="https://hai.stanford.edu/ai-definitions" target="_blank"><tspan class="link">hai.stanford.edu/ai-definitions</tspan></a></text>
+  </g>
+</svg>
+```
+
+::: notes
+- AI, genetic algorithms: a classic AI search method that "evolves" a population of candidate Earth models toward the one whose synthetic seismograms best match the recorded data. It searches, but it doesn't learn from a training set. Stoffa, P. L., & Sen, M. K. (1991). Nonlinear multiparameter optimization using genetic algorithms: Inversion of plane-wave seismograms. Geophysics, 56(11), 1794–1810. UT Institute for Geophysics.
+- ML, kriging: a statistical interpolation method (the same math as Gaussian process regression) that learns how values vary with distance from the data, then predicts between points. Used to downscale ten NEX-GDDP-CMIP6 climate models from ~27 km to 1 km for Southeast Texas (historical 1950–2014 plus four future emissions scenarios, nine daily variables). Persad, G., & Nduka, I. Downscaled Daily 1km Climate Data (NEX-GDDP-CMIP6) for Southeast Texas. SETx Urban Integrated Field Lab. https://ckan.tacc.utexas.edu/dataset/setx_climate_data
+- DL, segmenteverygrain: a U-Net neural network finds grains in a photo, then Meta's Segment Anything Model outlines each one, for grain size and shape analysis. Sylvester, Z., et al. (2025). Segmenteverygrain: A Python module for segmentation of grains in images. Journal of Open Source Software, 10(112), 7953. https://github.com/zsylvester/segmenteverygrain
+- LLM: example to come.
+:::
+
 ## A Brief History
 
 ```{=html}
