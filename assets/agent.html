@@ -1,0 +1,108 @@
+<!-- Agentic AI slide: a terminal where an agent reasons, runs commands and
+     edits code. Each `.agent-step[data-step=n]` plays when the deck reaches
+     step n (n empty `.step` fragments shown); its `.seq` items play in order:
+       .think  reasoning, written word by word
+       .cmd    a command, typed character by character after a "$" prompt
+       .out / .edit  output or diff lines, appearing one line at a time
+       .say    the agent's final message, written word by word
+     Before a step plays, everything already in the terminal is highlighted
+     word by word or line by line (the agent re-reading its context); new
+     parts join the highlight as they appear, and it clears when the step
+     ends. Other fragments on the slide (e.g. bullets) don't replay a step.
+     Going back or jumping in shows each step complete, without animating. -->
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+  const WORD_MS = 110, CHAR_MS = 40, LINE_MS = 220, GAP_MS = 350, READ_MS = 15;
+
+  document.querySelectorAll(".agent-term").forEach((term) => {
+    const scroller = term.querySelector(".agent-scroll");
+    const steps = [...term.querySelectorAll(".step")];
+    const groups = [...term.querySelectorAll(".agent-step")];
+    let timers = [], last = 0;
+    const later = (ms, fn) => timers.push(setTimeout(fn, ms));
+
+    // Split word-streamed items into spans once
+    term.querySelectorAll(".think, .say").forEach((el) => {
+      el.innerHTML = el.textContent.trim().split(/\s+/).map((w) => `<span>${w} </span>`).join("");
+    });
+
+    const follow = () => {
+      scroller.scrollTop = scroller.scrollHeight;
+      term.classList.toggle("scrolled", scroller.scrollHeight > scroller.clientHeight);
+    };
+
+    // The pieces the agent "reads": the task, then every shown word or line
+    function units() {
+      const out = [term.querySelector(".task-text")];
+      term.querySelectorAll(".seq.shown").forEach((el) => {
+        if (el.classList.contains("cmd")) out.push(el);
+        else out.push(...[...el.children].filter((c) => c.classList.contains("shown")));
+      });
+      return out;
+    }
+
+    const read = (el) => el.classList.add("read");
+    const unread = () => term.querySelectorAll(".read").forEach((el) => el.classList.remove("read"));
+
+    // Show (done) or hide (not done) every part of an item at once
+    function setItem(el, done) {
+      el.classList.toggle("shown", done);
+      if (el.classList.contains("cmd")) el.textContent = done ? el.dataset.text : "";
+      [...el.children].forEach((c) => c.classList.toggle("shown", done));
+    }
+
+    // Play one item from `t` ms; returns when it ends
+    function playItem(el, t) {
+      later(t, () => { el.classList.add("shown"); follow(); });
+      if (el.classList.contains("cmd")) {
+        const text = el.dataset.text;
+        for (let i = 1; i <= text.length; i++) {
+          later((t += CHAR_MS), () => { el.textContent = text.slice(0, i); });
+        }
+        later(t + CHAR_MS * 4, () => read(el));
+        return t + GAP_MS;
+      }
+      const ms = el.matches(".think, .say") ? WORD_MS : LINE_MS;
+      [...el.children].forEach((c) => {
+        later((t += ms), () => { c.classList.add("shown"); follow(); });
+        later(t + ms * 0.6, () => read(c));
+      });
+      return t + GAP_MS;
+    }
+
+    function render(animate) {
+      const step = steps.filter((s) => s.classList.contains("visible")).length;
+      // Only a change of step replays; other fragments leave a running step alone
+      if (animate && step === last) return;
+      animate = animate && step > last;
+      last = step;
+      timers.forEach(clearTimeout);
+      timers = [];
+      unread();
+      groups.forEach((g) => {
+        const n = +g.dataset.step;
+        if (!(n === step && animate)) g.querySelectorAll(".seq").forEach((el) => setItem(el, n <= step));
+      });
+      const group = groups.find((g) => +g.dataset.step === step);
+      if (group && animate) {
+        const items = [...group.querySelectorAll(".seq")];
+        items.forEach((el) => setItem(el, false));
+        // Re-read the context, quickly, then act
+        const ctx = units();
+        ctx.forEach((u, i) => later(200 + i * READ_MS, () => read(u)));
+        let t = 200 + ctx.length * READ_MS + 300;
+        items.forEach((el) => { t = playItem(el, t); });
+        later(t + 600, unread);
+      }
+      requestAnimationFrame(follow);
+    }
+
+    const here = () => Reveal.getCurrentSlide().contains(term);
+    Reveal.on("fragmentshown", () => { if (here()) render(true); });
+    Reveal.on("fragmenthidden", () => { if (here()) render(false); });
+    Reveal.on("slidechanged", () => { if (here()) render(false); });
+    Reveal.on("ready", () => { if (here()) render(false); });
+    render(false);
+  });
+});
+</script>

@@ -475,6 +475,63 @@ Probabilities are illustrative.
 ::: notes
 :::
 
+## What is Agentic AI?
+
+:::: columns
+::: {.column width="38%"}
+::: commentary
+```{=html}
+<ul>
+  <li class="fragment" data-fragment-index="1">An <strong>agent</strong> is an LLM setup to <strong>take actions</strong> on a computer, such as running commands and writing code.</li>
+  <li class="fragment" data-fragment-index="3">It works in a loop: <span class="fragment custom loop" data-fragment-index="4"><span class="fragment custom loop" data-fragment-index="8">reason</span></span>, <span class="fragment custom loop" data-fragment-index="5"><span class="fragment custom loop" data-fragment-index="9">act</span></span>, <span class="fragment custom loop" data-fragment-index="6"><span class="fragment custom loop" data-fragment-index="10">check the result</span></span>, and <span class="fragment custom loop" data-fragment-index="11">reason again</span>.</li>
+  <li class="fragment" data-fragment-index="12">It can find and fix its own mistakes, but you still decide what it may run and review what it did.</li>
+</ul>
+```
+:::
+:::
+
+::: {.column width="62%"}
+```{=html}
+<div class="agent-term">
+  <div class="task"><span class="who">Task</span> <span class="task-text">Plot earthquake magnitudes over time from quakes.csv.</span></div>
+  <div class="agent-scroll">
+  <div class="agent-step" data-step="1">
+    <div class="think seq fragment custom loop" data-fragment-index="4">I’ll write a short script that reads quakes.csv and plots magnitude over time, then run it.</div>
+    <div class="cmd seq fragment custom loop" data-fragment-index="5" data-text="python plot_quakes.py"></div>
+    <div class="out seq error fragment custom loop" data-fragment-index="6"><div>Traceback (most recent call last):</div><div>&nbsp;&nbsp;File "plot_quakes.py", line 5, in &lt;module&gt;</div><div>&nbsp;&nbsp;&nbsp;&nbsp;plt.plot(df["time"], df["magnitude"])</div><div>KeyError: 'magnitude'</div></div>
+  </div>
+  <div class="agent-step" data-step="2">
+    <div class="think seq fragment custom loop" data-fragment-index="8">There is no column called “magnitude”. I’ll check the file’s header.</div>
+    <div class="cmd seq fragment custom loop" data-fragment-index="9" data-text="head -1 quakes.csv"></div>
+    <div class="out seq fragment custom loop" data-fragment-index="10"><div>time,latitude,longitude,depth,mag</div></div>
+    <div class="think seq fragment custom loop" data-fragment-index="11">The column is named “mag”. I’ll fix line 5.</div>
+    <div class="edit seq"><div class="file">Edit plot_quakes.py</div><div class="del">-&nbsp;plt.plot(df["time"], df["magnitude"])</div><div class="add">+&nbsp;plt.plot(df["time"], df["mag"])</div></div>
+  </div>
+  <div class="agent-step" data-step="3">
+    <div class="cmd seq" data-text="python plot_quakes.py"></div>
+    <div class="out seq ok"><div>✓ Saved quakes.png (1,204 events)</div></div>
+    <div class="say seq">Done. quakes.png plots magnitude over time for 1,204 events. The first run failed because the column is named “mag”; I fixed the script and re-ran it.</div>
+  </div>
+  </div>
+  <span class="fragment step" data-fragment-index="2"></span>
+  <span class="fragment step" data-fragment-index="7"></span>
+  <span class="fragment step" data-fragment-index="13"></span>
+</div>
+```
+:::
+::::
+
+::: notes
+- Each bullet has its own click; the next click plays that part of the animation. Before acting, the agent re-reads everything in the terminal (the orange highlight), the same "reading the context" as on the web chat and reasoning slides.
+- Clicks 1–2: the agent reasons (gray italics), writes a script and runs it. It fails: the script asks for a column called "magnitude".
+- Click 3 is the loop bullet; clicks 4–6 highlight "reason", "act" and "check the result" together with the matching line in the terminal (the reasoning, the command and the error).
+- Click 7: instead of giving up, it reads the error, inspects the file's header, finds the column is named "mag" (as in USGS earthquake catalog files) and edits one line.
+- Clicks 8–11: the same teal highlights for the second pass: reason ("There is no column…"), act (head), check the result (the header line), and reason again ("The column is named mag…").
+- Clicks 12–13: it re-runs the script, which now succeeds, and reports back, including what went wrong.
+- The loop (reason, act, observe, repeat) is what makes it an agent. Each command and its output go into the context, just like a chat message.
+- Illustrative example, not a recorded session.
+:::
+
 ## How are LLMs trained?
 
 ```{=html}

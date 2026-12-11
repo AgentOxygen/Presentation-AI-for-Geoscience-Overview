@@ -809,6 +809,157 @@ $flow-border: 3px;
   }
 }
 
+// Reason / act / check: a bullet word and its terminal line highlighted
+// together, one pair per click, with no fade
+.reveal .slides .loop {
+  transition: none;
+}
+
+.reveal .loop.current-fragment {
+  background-color: rgba($ut-teal, 0.35);
+}
+
+.reveal .agent-term .loop {
+  width: fit-content;
+}
+
+// Agent terminal: task line, then a scrolling dark panel of reasoning
+// (`.think`), commands (`.cmd`), output (`.out`, `.error`, `.ok`), edits
+// (`.edit` with `.del`/`.add` lines) and the final message (`.say`).
+// assets/agent.html plays each `.agent-step`; unplayed parts stay hidden.
+.reveal .agent-term {
+  margin-top: 0.4em;
+  font-size: 0.5em;
+
+  .task {
+    padding: 0.5em 0.8em;
+    background: rgba($ut-warm-gray, 0.6);
+    font-size: 1.15em;
+
+    .who {
+      margin-right: 0.5em;
+      font-size: 0.75em;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: lighten($ut-charcoal, 15%);
+    }
+  }
+
+  .step {
+    display: none;
+  }
+
+  .agent-scroll {
+    height: 400px;
+    padding: 0.8em 1em;
+    overflow: hidden;
+    background: $ut-charcoal;
+    color: #e8e6df;
+    font-family: "DejaVu Sans Mono", Menlo, Consolas, monospace;
+    line-height: 1.45;
+    scroll-behavior: smooth;
+    scrollbar-width: none;
+  }
+
+  // Older lines fade into the terminal at the top once it has scrolled
+  .task {
+    position: relative;
+  }
+
+  .task::after {
+    content: "";
+    position: absolute;
+    z-index: 1;
+    top: 100%;
+    left: 0;
+    right: 0;
+    height: 2.5em;
+    background: linear-gradient($ut-charcoal, rgba($ut-charcoal, 0));
+    opacity: 0;
+    transition: opacity 0.3s;
+    pointer-events: none;
+  }
+
+  &.scrolled .task::after {
+    opacity: 1;
+  }
+
+  .seq {
+    margin-bottom: 0.6em;
+  }
+
+  .seq:not(.shown),
+  .seq > :not(.shown) {
+    display: none;
+  }
+
+  // The agent re-reading its context
+  .cmd,
+  .out > div {
+    width: fit-content;
+  }
+
+  .read {
+    background-color: rgba($ut-burnt-orange, 0.35);
+    transition: background-color 0.2s;
+  }
+
+  .edit .read {
+    box-shadow: inset 0 0 0 100vmax rgba($ut-burnt-orange, 0.35);
+  }
+
+  .think {
+    color: $ut-slate;
+    font-family: $font-family-sans-serif;
+    font-style: italic;
+  }
+
+  .cmd::before {
+    content: "$ ";
+    color: $ut-light-green;
+  }
+
+  .out {
+    color: #c9c6bd;
+  }
+
+  .out.error {
+    color: #ff8a80;
+  }
+
+  .out.ok {
+    color: $ut-light-green;
+  }
+
+  .edit {
+    border-left: 3px solid $ut-orange;
+    padding-left: 0.6em;
+
+    .file {
+      color: $ut-orange;
+    }
+
+    .del {
+      background: rgba(#ff8a80, 0.15);
+      color: #ff8a80;
+    }
+
+    .add {
+      background: rgba($ut-light-green, 0.15);
+      color: $ut-light-green;
+    }
+  }
+
+  .say {
+    padding: 0.4em 0.7em;
+    border-left: 3px solid $ut-burnt-orange;
+    background: rgba(#ffffff, 0.06);
+    color: #ffffff;
+    font-family: $font-family-sans-serif;
+  }
+}
+
 // Small right-aligned source citation under a chart or figure
 .reveal .source-note {
   margin-top: 0.4em;
