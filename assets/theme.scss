@@ -227,6 +227,13 @@ $flow-border: 3px;
   }
 
   .flow-head {
+    // Official UT Austin signature (UMAC), unmodified, after each step's year
+    .ut-logo {
+      height: 0.9em;
+      margin: 0 0 0 0.5em;
+      vertical-align: middle;
+    }
+
     strong {
       font-size: 1.1em;
     }

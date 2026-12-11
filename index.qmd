@@ -13,9 +13,9 @@ date-format: "MMMM D, YYYY"
 ::::: flow
 :::: {.flow-step .fragment}
 ::: flow-head
-[2023 · Undergraduate Degree]{.flow-year}
+[2023 · Undergraduate Degree ![The University of Texas at Austin](assets/img/logos/ut-austin.svg){.nostretch .ut-logo}]{.flow-year}
 **B.S., Computational Engineering**
-[Cockrell School of Engineering]{.flow-sub}
+[Cockrell School of Engineering, UT Austin]{.flow-sub}
 :::
 
 ::: flow-body
@@ -33,9 +33,9 @@ date-format: "MMMM D, YYYY"
 
 :::: {.flow-step .fragment}
 ::: flow-head
-[2025 · Graduate Degree]{.flow-year}
+[2025 · Graduate Degree ![The University of Texas at Austin](assets/img/logos/ut-austin.svg){.nostretch .ut-logo}]{.flow-year}
 **M.S., Geoscience**
-[Jackson School of Geosciences]{.flow-sub}
+[Jackson School of Geosciences, UT Austin]{.flow-sub}
 ["A novel high performance tool to quantify heatwave metrics across large parameter spaces"]{.flow-note}
 :::
 
@@ -58,9 +58,9 @@ date-format: "MMMM D, YYYY"
 
 :::: {.flow-step .current .fragment}
 ::: flow-head
-[2025 · Staff Hire]{.flow-year}
+[2025 · Staff Hire ![The University of Texas at Austin](assets/img/logos/ut-austin.svg){.nostretch .ut-logo}]{.flow-year}
 **Computational Geoscientist**
-[Department of Earth and Planetary Sciences]{.flow-sub}
+[DEPS, UT Austin]{.flow-sub}
 :::
 
 ::: flow-body
