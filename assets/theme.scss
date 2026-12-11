@@ -1052,6 +1052,62 @@ $flow-border: 3px;
     font-weight: 600;
     fill: $ut-charcoal;
   }
+
+  // Revealed events: the dot pops onto the axis, the stem grows out of it
+  // and the label slides in from the axis side
+  .event.fragment {
+    .dot,
+    .stem,
+    .label {
+      transform-box: fill-box;
+      transition: transform 0.45s cubic-bezier(0.34, 1.4, 0.64, 1);
+    }
+
+    .dot {
+      transform-origin: center;
+      transform: scale(0);
+    }
+
+    .stem {
+      transform: scaleY(0);
+      transition-delay: 0.1s;
+    }
+
+    .label {
+      transform: translateY(var(--from, 12px));
+      transition-delay: 0.15s;
+    }
+
+    &:has(.stem[y2="183"]) {
+      --from: 12px;
+
+      .stem {
+        transform-origin: bottom;
+      }
+    }
+
+    &:has(.stem[y2="307"]) {
+      --from: -12px;
+
+      .stem {
+        transform-origin: top;
+      }
+    }
+
+    &.visible {
+      .dot,
+      .stem,
+      .label {
+        transform: none;
+      }
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .event.fragment * {
+      transition: none !important;
+    }
+  }
 }
 
 // A single chart image, centered and sized to leave room for a source note

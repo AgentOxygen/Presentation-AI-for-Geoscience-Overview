@@ -280,46 +280,47 @@ Notes (empty)
 <!-- Timeline: events evenly spaced (not to scale), labels alternate above and below.
      Each dot's color matches its ring on the AI Hierarchy slide (ring-1 AI ... ring-4 LLM).
      Paper events end with a linked citation line (class="cite").
+     Each event is a fragment: one click per event, left to right.
      Edit years and lines freely; keep each line under ~24 characters. -->
 <svg class="timeline" viewBox="0 0 1200 500" role="img"
      aria-label="Timeline of AI from the 1955 Dartmouth proposal to frontier models going online in 2022 and 2023">
   <line class="axis" x1="30" y1="245" x2="1170" y2="245"/>
-  <g class="event">
+  <g class="event fragment">
     <line class="stem" x1="110" y1="234" x2="110" y2="183"/>
     <circle class="dot ring-1" cx="110" cy="245" r="10"/>
     <text class="label" x="110" y="76"><tspan class="year ring-1">1955</tspan><tspan x="110" dy="28">Dartmouth proposal</tspan><tspan x="110" dy="24">coins “artificial</tspan><tspan x="110" dy="24">intelligence”</tspan><a href="https://www-formal.stanford.edu/jmc/history/dartmouth/dartmouth.html" target="_blank"><tspan class="cite" x="110" dy="23">McCarthy et al. (1955)</tspan></a></text>
   </g>
-  <g class="event">
+  <g class="event fragment">
     <line class="stem" x1="247" y1="256" x2="247" y2="307"/>
     <circle class="dot ring-2" cx="247" cy="245" r="10"/>
     <text class="label" x="247" y="337"><tspan class="year ring-2">1958</tspan><tspan x="247" dy="28">Perceptron: first</tspan><tspan x="247" dy="24">trainable neural network</tspan><a href="https://doi.org/10.1037/h0042519" target="_blank"><tspan class="cite" x="247" dy="23">Rosenblatt (1958), <tspan font-style="italic">Psych. Review</tspan></tspan></a></text>
   </g>
-  <g class="event">
+  <g class="event fragment">
     <line class="stem" x1="384" y1="234" x2="384" y2="183"/>
     <circle class="dot ring-2" cx="384" cy="245" r="10"/>
     <text class="label" x="384" y="100"><tspan class="year ring-2">1986</tspan><tspan x="384" dy="28">Backpropagation trains</tspan><tspan x="384" dy="24">multi-layer networks</tspan><a href="https://www.nature.com/articles/323533a0" target="_blank"><tspan class="cite" x="384" dy="23">Rumelhart et al. (1986), <tspan font-style="italic">Nature</tspan></tspan></a></text>
   </g>
-  <g class="event">
+  <g class="event fragment">
     <line class="stem" x1="521" y1="256" x2="521" y2="307"/>
     <circle class="dot ring-1" cx="521" cy="245" r="10"/>
     <text class="label" x="521" y="337"><tspan class="year ring-1">1997</tspan><tspan x="521" dy="28">Deep Blue beats chess</tspan><tspan x="521" dy="24">champion Kasparov</tspan></text>
   </g>
-  <g class="event">
+  <g class="event fragment">
     <line class="stem" x1="657" y1="234" x2="657" y2="183"/>
     <circle class="dot ring-3" cx="657" cy="245" r="10"/>
     <text class="label" x="657" y="76"><tspan class="year ring-3">2012</tspan><tspan x="657" dy="28">AlexNet wins ImageNet</tspan><tspan x="657" dy="24">object recognition</tspan><tspan x="657" dy="24">competition</tspan><a href="https://papers.nips.cc/paper/2012/hash/c399862d3b9d6b76c8436e924a68c45b-Abstract.html" target="_blank"><tspan class="cite" x="657" dy="23">Krizhevsky et al. (2012), <tspan font-style="italic">NeurIPS</tspan></tspan></a></text>
   </g>
-  <g class="event">
+  <g class="event fragment">
     <line class="stem" x1="794" y1="256" x2="794" y2="307"/>
     <circle class="dot ring-3" cx="794" cy="245" r="10"/>
     <text class="label" x="794" y="337"><tspan class="year ring-3">2016</tspan><tspan x="794" dy="28">AlphaGo beats Go</tspan><tspan x="794" dy="24">champion Lee Sedol</tspan><a href="https://www.nature.com/articles/nature16961" target="_blank"><tspan class="cite" x="794" dy="23">Silver et al. (2016), <tspan font-style="italic">Nature</tspan></tspan></a></text>
   </g>
-  <g class="event">
+  <g class="event fragment">
     <line class="stem" x1="931" y1="234" x2="931" y2="183"/>
     <circle class="dot ring-4" cx="931" cy="245" r="10"/>
     <text class="label" x="931" y="100"><tspan class="year ring-4">2017</tspan><tspan x="931" dy="28">Transformer: “Attention</tspan><tspan x="931" dy="24">Is All You Need”</tspan><a href="https://arxiv.org/abs/1706.03762" target="_blank"><tspan class="cite" x="931" dy="23">Vaswani et al. (2017), <tspan font-style="italic">NeurIPS</tspan></tspan></a></text>
   </g>
-  <g class="event">
+  <g class="event fragment">
     <line class="stem" x1="1068" y1="256" x2="1068" y2="307"/>
     <circle class="dot ring-4" cx="1068" cy="245" r="10"/>
     <text class="label final" x="1068" y="337"><tspan class="year ring-4">2022–23</tspan><tspan x="1068" dy="28">Frontier models go online:</tspan><tspan x="1068" dy="24">ChatGPT, Claude, Gemini</tspan></text>
