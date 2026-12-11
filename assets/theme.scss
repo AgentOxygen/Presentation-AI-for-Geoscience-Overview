@@ -14,6 +14,9 @@ $ut-teal: #00a9b7;
 $ut-green: #579d42;
 $ut-light-green: #a6cd57;
 
+// Not a UT brand color: used only to flag errors (e.g. a wrong model answer)
+$alert-red: #b3261e;
+
 // UMAC slide guidance: dark text on light backgrounds, left-aligned, large type
 $body-bg: #ffffff;
 $body-color: $ut-charcoal;
@@ -1031,6 +1034,70 @@ $flow-border: 3px;
   .round.answered .prior {
     margin: 0;
     padding: 0;
+  }
+
+  // A reasoning passage, written before the answer
+  .thinking .gen {
+    color: lighten($ut-charcoal, 20%);
+    font-style: italic;
+  }
+
+  // A line that appears partway through a round
+  .pending-line {
+    max-height: 0;
+    opacity: 0;
+    overflow: hidden;
+    transition: max-height 0.4s, opacity 0.4s, margin 0.4s;
+  }
+
+  .transcript p + .pending-line {
+    margin-top: 0;
+  }
+
+  .transcript p + .pending-line.on {
+    margin-top: 0.8em;
+  }
+
+  .pending-line.on {
+    max-height: 8em;
+    opacity: 1;
+  }
+
+  .round.answered .pending-line.on {
+    margin-top: 0;
+  }
+
+  // A correction shown under the chat once a round finishes (`.after-round`)
+  .check {
+    max-height: 0;
+    margin: 0;
+    padding-top: 0;
+    padding-bottom: 0;
+    border-left: 0.3em solid $alert-red;
+    background: rgba($alert-red, 0.08);
+    opacity: 0;
+    overflow: hidden;
+    transition: max-height 0.5s, padding 0.5s, opacity 0.4s 0.2s;
+
+    .who {
+      color: $alert-red;
+    }
+  }
+
+  // The wrong step in an answer, marked when the check appears
+  .flaw {
+    transition: background-color 0.5s;
+  }
+
+  .flaw.on {
+    background-color: rgba($alert-red, 0.25);
+  }
+
+  .check.on {
+    max-height: 8em;
+    padding-top: 0.5em;
+    padding-bottom: 0.5em;
+    opacity: 1;
   }
 
   .round.unlabeled .resp-label {

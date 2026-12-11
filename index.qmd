@@ -403,3 +403,74 @@ Probabilities are illustrative.
 - Click 5: the model re-reads all of it (the highlight takes visibly longer), answers, and the transcript becomes the second response bubble. Enchanted Rock is a pink granite dome in the Llano Uplift, about 17 miles north of Fredericksburg. The "follow-up prompts" bullet appears by itself once the second reply is done.
 - Click 6: the practical takeaway, be specific.
 :::
+
+## What is model reasoning?
+
+:::: columns
+::: {.column width="44%"}
+::: commentary
+```{=html}
+<ul>
+  <li class="fragment" data-fragment-index="1">Reasoning models first write out an internal dialogue before answering.</li>
+  <li class="after-round" data-round="1">Each reasoning step is also added to the <strong>context</strong>, so the answer can build on it.</li>
+  <li class="fragment" data-fragment-index="3">This helps with multi-step problems, but it is slower and costs more.</li>
+  <li class="fragment" data-fragment-index="4">Apps usually hide or summarize reasoning steps from users.</li>
+  <li class="fragment" data-fragment-index="5">Time spent reasoning is often measured as “effort” or “thinking” levels.</li>
+  <li class="fragment" data-fragment-index="6"><strong>Caveat:</strong> reasoning is powerful but not always accurate.</li>
+  <li class="after-round" data-round="2"><strong>Therefore, always review the output critically!</strong></li>
+</ul>
+```
+:::
+:::
+
+::: {.column width="56%"}
+```{=html}
+<div class="chat-demo reasoning">
+<div class="chat-scroll">
+  <div class="msg user"><div class="who">User</div><p>The Atlantic widens about 2.5 cm per year. How long does it take to widen 1 km?</p></div>
+  <div class="round" data-see="1" data-gen="2">
+    <div class="sep"></div>
+    <div class="model">
+      <div class="transcript">
+        <div class="view-label fold">What the model sees</div>
+        <div class="who llm-label">LLM · Thought for a few seconds</div>
+        <p class="ctx fold"><b>System:</b> You are a helpful assistant. Answer clearly and briefly, and say so when you are unsure.</p>
+        <p class="ctx fold"><b>User:</b> The Atlantic widens about 2.5 cm per year. How long does it take to widen 1 km?</p>
+        <p class="fold thinking"><span class="ctx"><b>Your reasoning:</b></span><span class="ctx gen" data-ms="200"> The rate is in centimeters but the distance is in kilometers, so convert first. 1 km = 1,000 m = 100,000 cm. Then 100,000 ÷ 2.5 = 40,000. So about 40,000 years.</span></p>
+        <p class="last pending-line"><span class="ctx resp-label"><b>Your response: </b></span><span class="ctx gen">About 40,000 years.</span></p>
+      </div>
+    </div>
+  </div>
+  <div class="msg user appear" data-from="6"><div class="who">User</div><p>And to widen 1 mile? Show your work.</p></div>
+  <div class="round" data-see="7" data-gen="8">
+    <div class="sep"></div>
+    <div class="model">
+      <div class="transcript">
+        <div class="view-label fold">What the model sees</div>
+        <div class="who llm-label">LLM · Thought for a few seconds</div>
+        <p class="ctx fold"><b>System:</b> You are a helpful assistant. Answer clearly and briefly, and say so when you are unsure.</p>
+        <p class="ctx fold"><b>User:</b> The Atlantic widens about 2.5 cm per year. How long does it take to widen 1 km?</p>
+        <p class="ctx fold"><b>Your response:</b> About 40,000 years.</p>
+        <p class="ctx fold"><b>User:</b> And to widen 1 mile? Show your work.</p>
+        <p class="fold thinking"><span class="ctx"><b>Your reasoning:</b></span><span class="ctx gen" data-ms="200"> Same rate, 2.5 cm per year. They want the steps shown. 1 mile = 1,000 m = 100,000 cm. Then 100,000 ÷ 2.5 = 40,000.</span></p>
+        <p class="last pending-line"><span class="ctx resp-label"><b>Your response: </b></span><span class="ctx gen"><span class="flaw after-round" data-round="2">1 mile = 1,000 m</span> = 100,000 cm, and 100,000 ÷ 2.5 = 40,000. So it takes about 40,000 years.</span></p>
+      </div>
+    </div>
+  </div>
+  <div class="msg check after-round" data-round="2"><div class="who">Reasoning Error</div><p>1 mile is about 1,609 m.</p></div>
+</div>
+  <span class="fragment step" data-fragment-index="1"></span>
+  <span class="fragment step" data-fragment-index="2"></span>
+  <span class="fragment step" data-fragment-index="3"></span>
+  <span class="fragment step" data-fragment-index="4"></span>
+  <span class="fragment step" data-fragment-index="5"></span>
+  <span class="fragment step" data-fragment-index="6"></span>
+  <span class="fragment step" data-fragment-index="7"></span>
+  <span class="fragment step" data-fragment-index="8"></span>
+</div>
+```
+:::
+::::
+
+::: notes
+:::

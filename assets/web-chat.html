@@ -12,6 +12,10 @@
      round n has finished answering. While a round's transcript is shown but
      not yet answered, its `.prior` block (earlier turns) is highlighted
      (`.recall`) with an arrow to the slide's `.recall-target` word.
+     A round may write several `.gen` passages in order (e.g. reasoning, then
+     the answer); a passage inside a `.pending-line` paragraph first reveals
+     that line's label. `data-ms` on a `.gen` sets its time per word, and only
+     the last one becomes the response bubble.
      Going back or jumping in shows each state without animating. -->
 <script>
 document.addEventListener("DOMContentLoaded", () => {
@@ -37,7 +41,7 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   }
 
-  document.querySelectorAll(".chat-demo").forEach((demo) => {
+  document.querySelectorAll(".chat-demo").forEach((demo, index) => {
     demo.querySelectorAll(".ctx").forEach(tokenize);
     const scroller = demo.querySelector(".chat-scroll");
     const steps = [...demo.querySelectorAll(".step")];
@@ -46,15 +50,17 @@ document.addEventListener("DOMContentLoaded", () => {
     const later = (ms, fn) => timers.push(setTimeout(fn, ms));
 
     const rounds = [...demo.querySelectorAll(".round")].map((el) => {
-      const gen = el.querySelector(".gen");
+      const gens = [...el.querySelectorAll(".gen")];
+      const gen = gens[gens.length - 1];
       return {
-        el, gen,
+        el, gen, gens,
         see: +el.dataset.see,
         at: +el.dataset.gen,
-        label: el.querySelector(".resp-label"),
+        label: gen.parentElement.querySelector(".resp-label"),
         folds: [...el.querySelectorAll(".fold")],
-        context: [...el.querySelectorAll(".ctx:not(.gen) .tok")],
-        reply: [...gen.querySelectorAll(".tok")],
+        pending: [...el.querySelectorAll(".pending-line")],
+        context: [...el.querySelectorAll(".ctx:not(.gen) .tok")].filter((t) => !t.closest(".pending-line")),
+        reply: gens.flatMap((g) => [...g.querySelectorAll(".tok")]),
       };
     });
     const slide = demo.closest("section");
@@ -63,7 +69,8 @@ document.addEventListener("DOMContentLoaded", () => {
     const arrow = document.createElementNS(SVG, "svg");
     arrow.setAttribute("class", "recall-arrow");
     arrow.setAttribute("aria-hidden", "true");
-    arrow.innerHTML = '<defs><marker id="recall-head" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0,0 L10,5 L0,10 z"/></marker></defs><path marker-end="url(#recall-head)"/>';
+    const head = `recall-head-${index}`;
+    arrow.innerHTML = `<defs><marker id="${head}" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0,0 L10,5 L0,10 z"/></marker></defs><path marker-end="url(#${head})"/>`;
     slide.appendChild(arrow);
     const arrowPath = arrow.querySelector("path:not(marker path)");
     rounds.forEach((r, i) => {
@@ -71,6 +78,10 @@ document.addEventListener("DOMContentLoaded", () => {
     });
 
     function words(r, done) {
+      r.pending.forEach((p) => {
+        p.classList.toggle("on", done);
+        p.querySelectorAll(".ctx:not(.gen) .tok").forEach((t) => t.classList.toggle("read", done));
+      });
       r.context.forEach((t) => t.classList.toggle("read", done));
       r.reply.forEach((t) => {
         t.classList.remove("new");
@@ -83,16 +94,33 @@ document.addEventListener("DOMContentLoaded", () => {
       let t = 0;
       r.context.forEach((tok) => later((t += READ_MS), () => tok.classList.add("read")));
       t += 300;
-      r.reply.forEach((tok, i) => {
-        later((t += WORD_MS), () => {
-          if (i) r.reply[i - 1].classList.remove("new");
-          tok.classList.remove("hidden");
-          tok.classList.add("new");
+      let prev = null, ms = WORD_MS;
+      r.gens.forEach((g) => {
+        const line = g.closest(".pending-line");
+        if (line) {
+          // Reveal the line's label first, already "read"
+          const before = prev;
+          later((t += ms), () => {
+            if (before) before.classList.remove("new");
+            line.classList.add("on");
+            line.querySelectorAll(".ctx:not(.gen) .tok").forEach((tok) => tok.classList.add("read"));
+          });
+          t += 400;
+        }
+        ms = +g.dataset.ms || WORD_MS;
+        [...g.querySelectorAll(".tok")].forEach((tok) => {
+          const before = prev;
+          later((t += ms), () => {
+            if (before) before.classList.remove("new");
+            tok.classList.remove("hidden");
+            tok.classList.add("new");
+          });
+          later(t + ms * 0.6, () => tok.classList.add("read"));
+          prev = tok;
         });
-        later(t + WORD_MS * 0.6, () => tok.classList.add("read"));
       });
-      later(t + WORD_MS, () => r.reply[r.reply.length - 1].classList.remove("new"));
-      later((t += WORD_MS + 500), () => unlabel(r));
+      later(t + ms, () => prev.classList.remove("new"));
+      later((t += ms + 500), () => unlabel(r));
       later((t += 800), () => answer(r));
       later((t += 1000), () => plain(r));
       later((t += 900), () => r.after.forEach((el) => el.classList.add("on")));
