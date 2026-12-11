@@ -255,3 +255,77 @@ Wu, K., et al. (2026). *Benchmark Radar: A living database and search engine for
 - Tool: https://benchmark-radar.org/benchmarks/artificial-analysis-humanitys-last-exam/ (code: https://github.com/ktwu01/benchmark-radar)
 :::
 
+
+## What are LLMs?
+
+::: next-word
+```{=html}
+<div class="prompt fragment custom" data-fragment-index="9"><span class="sentence">Igneous rocks form through<span class="fragment add" data-fragment-index="2"> the</span><span class="fragment add" data-fragment-index="3"> cooling,</span><span class="fragment add" data-fragment-index="4"> crystallization,</span><span class="fragment add" data-fragment-index="5"> and</span><span class="fragment add" data-fragment-index="6"> solidification</span><span class="fragment add" data-fragment-index="7"> of</span><span class="fragment add" data-fragment-index="8"> silicate</span><span class="fragment add" data-fragment-index="9"> melts.</span></span> <span class="blank fragment fade-out" data-fragment-index="9">___</span></div>
+<div class="stage">
+<div class="candidates fragment fade-in-then-out" data-fragment-index="1">
+<div class="row pick"><span class="word">the</span><span class="bar"><span style="width: 62%"></span></span><span class="pct">62%</span></div>
+<div class="row"><span class="word">cooling</span><span class="bar"><span style="width: 18%"></span></span><span class="pct">18%</span></div>
+<div class="row"><span class="word">magma</span><span class="bar"><span style="width: 9%"></span></span><span class="pct">9%</span></div>
+<div class="row"><span class="word">volcanic</span><span class="bar"><span style="width: 4%"></span></span><span class="pct">4%</span></div>
+</div>
+<div class="candidates fragment fade-in-then-out" data-fragment-index="2">
+<div class="row pick"><span class="word">cooling</span><span class="bar"><span style="width: 71%"></span></span><span class="pct">71%</span></div>
+<div class="row"><span class="word">crystallization</span><span class="bar"><span style="width: 12%"></span></span><span class="pct">12%</span></div>
+<div class="row"><span class="word">solidification</span><span class="bar"><span style="width: 8%"></span></span><span class="pct">8%</span></div>
+<div class="row"><span class="word">eruption</span><span class="bar"><span style="width: 3%"></span></span><span class="pct">3%</span></div>
+</div>
+<div class="candidates fragment fade-in-then-out" data-fragment-index="3">
+<div class="row pick"><span class="word">crystallization</span><span class="bar"><span style="width: 48%"></span></span><span class="pct">48%</span></div>
+<div class="row"><span class="word">solidification</span><span class="bar"><span style="width: 27%"></span></span><span class="pct">27%</span></div>
+<div class="row"><span class="word">and</span><span class="bar"><span style="width: 11%"></span></span><span class="pct">11%</span></div>
+<div class="row"><span class="word">hardening</span><span class="bar"><span style="width: 5%"></span></span><span class="pct">5%</span></div>
+</div>
+<div class="candidates fragment fade-in-then-out" data-fragment-index="4">
+<div class="row pick"><span class="word">and</span><span class="bar"><span style="width: 83%"></span></span><span class="pct">83%</span></div>
+<div class="row"><span class="word">solidification</span><span class="bar"><span style="width: 9%"></span></span><span class="pct">9%</span></div>
+<div class="row"><span class="word">or</span><span class="bar"><span style="width: 3%"></span></span><span class="pct">3%</span></div>
+<div class="row"><span class="word">then</span><span class="bar"><span style="width: 2%"></span></span><span class="pct">2%</span></div>
+</div>
+<div class="candidates fragment fade-in-then-out" data-fragment-index="5">
+<div class="row pick"><span class="word">solidification</span><span class="bar"><span style="width: 76%"></span></span><span class="pct">76%</span></div>
+<div class="row"><span class="word">hardening</span><span class="bar"><span style="width: 9%"></span></span><span class="pct">9%</span></div>
+<div class="row"><span class="word">consolidation</span><span class="bar"><span style="width: 6%"></span></span><span class="pct">6%</span></div>
+<div class="row"><span class="word">eventual</span><span class="bar"><span style="width: 3%"></span></span><span class="pct">3%</span></div>
+</div>
+<div class="candidates fragment fade-in-then-out" data-fragment-index="6">
+<div class="row pick"><span class="word">of</span><span class="bar"><span style="width: 88%"></span></span><span class="pct">88%</span></div>
+<div class="row"><span class="word">from</span><span class="bar"><span style="width: 4%"></span></span><span class="pct">4%</span></div>
+<div class="row"><span class="word">within</span><span class="bar"><span style="width: 3%"></span></span><span class="pct">3%</span></div>
+<div class="row"><span class="word">in</span><span class="bar"><span style="width: 2%"></span></span><span class="pct">2%</span></div>
+</div>
+<div class="candidates fragment fade-in-then-out" data-fragment-index="7">
+<div class="row"><span class="word">magma</span><span class="bar"><span style="width: 54%"></span></span><span class="pct">54%</span></div>
+<div class="row pick"><span class="word">silicate</span><span class="bar"><span style="width: 21%"></span></span><span class="pct">21%</span></div>
+<div class="row"><span class="word">molten</span><span class="bar"><span style="width: 14%"></span></span><span class="pct">14%</span></div>
+<div class="row"><span class="word">lava</span><span class="bar"><span style="width: 6%"></span></span><span class="pct">6%</span></div>
+<svg class="callout-arrow" aria-hidden="true"><defs><marker id="nw-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0,0 L10,5 L0,10 z"/></marker></defs><line x1="520" y1="128" x2="462" y2="76" marker-end="url(#nw-arrow)"/><line x1="800" y1="188" x2="800" y2="232" marker-end="url(#nw-arrow)"/></svg>
+<div class="callout-box">Models don't always pick the top word: they choose at random, weighted by probability.</div>
+<div class="callout-box second">As a result, the answer changes each time the model is prompted.</div>
+</div>
+<div class="candidates fragment fade-in-then-out" data-fragment-index="8">
+<div class="row pick"><span class="word">melts</span><span class="bar"><span style="width: 74%"></span></span><span class="pct">74%</span></div>
+<div class="row"><span class="word">magma</span><span class="bar"><span style="width: 15%"></span></span><span class="pct">15%</span></div>
+<div class="row"><span class="word">liquids</span><span class="bar"><span style="width: 6%"></span></span><span class="pct">6%</span></div>
+<div class="row"><span class="word">minerals</span><span class="bar"><span style="width: 2%"></span></span><span class="pct">2%</span></div>
+</div>
+<div class="takeaway fragment" data-fragment-index="10">An LLM predicts the next word<sup>*</sup>, adds it, and repeats.<span class="token-note"><sup>*</sup>Strictly speaking, the next <em>token</em>: a word or a piece of a word.</span></div>
+</div>
+```
+:::
+
+::: source-note
+Probabilities are illustrative.
+:::
+
+::: notes
+- Each click adds one word; the bars show what the model considered next. Orange is the word it picked.
+- "silicate" was not the top guess: models usually sample from these probabilities rather than always taking the top word, which is why the same question can get different answers.
+- At heart, an LLM does one thing: given some text, it scores every possible next word (really, word piece or "token") and picks one.
+- It learned those scores by reading an enormous amount of text and practicing this guess billions of times.
+- Longer answers are just this step repeated: each new word becomes part of the text it reads next.
+:::

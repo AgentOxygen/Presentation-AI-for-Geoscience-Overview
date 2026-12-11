@@ -566,3 +566,231 @@ $flow-border: 3px;
 .reveal .progress {
   color: $ut-burnt-orange;
 }
+
+// Next-word prediction demo. The sentence grows one `.add` fragment at a time
+// (newest word in orange) while stacked `.candidates` panels swap in the same
+// spot; the `.prompt` box is a `custom` fragment that turns orange when done.
+.reveal .next-word {
+  position: relative;
+  margin-top: 0.6em;
+
+  // "Reading" sweep and sentence-to-bracket link, driven by assets/next-word.html
+  .sentence {
+    background-image: linear-gradient(rgba($ut-burnt-orange, 0.3), rgba($ut-burnt-orange, 0.3));
+    background-repeat: no-repeat;
+    background-size: 0% 100%;
+  }
+
+  .read-link {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 0.3s;
+
+    &.shown {
+      opacity: 1;
+    }
+
+    path {
+      fill: none;
+      stroke: $ut-burnt-orange;
+      stroke-width: 4;
+    }
+  }
+
+  .prompt.visible .sentence {
+    background-image: none;
+  }
+
+  .prompt.visible .add {
+    color: inherit;
+    font-weight: inherit;
+  }
+
+  // With JS the panels are only data; one live set of bars morphs between them
+  &.js .candidates {
+    display: none;
+  }
+
+  .live {
+    opacity: 0;
+    transition: opacity 0.3s;
+
+    &.shown {
+      opacity: 1;
+    }
+  }
+
+  .row.animate {
+    .bar span {
+      transition: width 0.5s ease-in-out, background-color 0.4s;
+    }
+
+    .word {
+      transition: color 0.4s;
+    }
+  }
+
+  .live-notes {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+
+    > * {
+      opacity: 0;
+      transition: opacity 0.3s;
+    }
+
+    > .shown {
+      opacity: 1;
+    }
+  }
+
+  .prompt {
+    min-height: 3.4em;
+    padding: 0.5em 0.8em;
+    border: 3px solid $ut-charcoal;
+    font-size: 0.95em;
+    line-height: 1.35;
+    transition: background-color 0.4s, border-color 0.4s, color 0.4s;
+  }
+
+  .prompt.visible {
+    border-color: $ut-burnt-orange;
+    background: $ut-burnt-orange;
+    color: #ffffff;
+    font-weight: 600;
+  }
+
+  .add:not(.visible) {
+    display: none;
+  }
+
+  .add.current-fragment {
+    color: $ut-burnt-orange;
+    font-weight: 700;
+  }
+
+  .blank {
+    color: $ut-burnt-orange;
+    font-weight: 700;
+  }
+
+  .blank.visible {
+    display: none;
+  }
+
+  // Panels and the takeaway share one grid cell so they replace each other
+  .stage {
+    display: grid;
+    margin-top: 0.8em;
+
+    > * {
+      grid-area: 1 / 1;
+      align-self: start;
+    }
+  }
+
+  // Left padding leaves room for the reading bracket
+  .candidates,
+  .live {
+    position: relative;
+    padding-left: 1.6em;
+    font-size: 0.8em;
+  }
+
+  // Note pointing at a candidate row; coordinates are in panel pixels
+  .callout-arrow {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+
+    line {
+      stroke: $ut-charcoal;
+      stroke-width: 3;
+    }
+
+    path {
+      fill: $ut-charcoal;
+    }
+  }
+
+  .callout-box {
+    position: absolute;
+    left: 520px;
+    top: 98px;
+    width: 560px;
+    padding: 0.4em 0.7em;
+    border: 3px solid $ut-charcoal;
+    background: #ffffff;
+    font-size: 0.85em;
+    line-height: 1.3;
+  }
+
+  .callout-box.second {
+    top: 236px;
+  }
+
+  .row {
+    display: grid;
+    grid-template-columns: 8em 1fr 3.2em;
+    align-items: center;
+    gap: 0.6em;
+    margin-bottom: 0.35em;
+  }
+
+  .word {
+    font-weight: 600;
+    text-align: right;
+  }
+
+  .bar {
+    height: 1em;
+    background: rgba($ut-warm-gray, 0.45);
+
+    span {
+      display: block;
+      height: 100%;
+      background: $ut-slate;
+    }
+  }
+
+  .pick .word {
+    color: $ut-burnt-orange;
+  }
+
+  .pick .bar span {
+    background: $ut-burnt-orange;
+  }
+
+  .pct {
+    color: lighten($ut-charcoal, 15%);
+  }
+
+  .takeaway {
+    margin-top: 0;
+
+    sup {
+      color: $ut-burnt-orange;
+    }
+  }
+
+  .token-note {
+    display: block;
+    margin-top: 0.4em;
+    font-size: 0.6em;
+    font-weight: 400;
+    line-height: 1.35;
+  }
+}
+
+// Keep the slide's source note clear of the callout boxes
+.reveal .next-word + .source-note {
+  text-align: left;
+}

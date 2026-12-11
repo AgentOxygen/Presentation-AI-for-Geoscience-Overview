@@ -1,0 +1,170 @@
+<!-- Next-word slide. The `.candidates` panels in the slide are the data, one per
+     step (and the no-JS fallback). This script hides them and drives a single
+     live set of bars instead: on each step a highlight sweeps over the newly
+     added words (the model "reading" the sentence), a line and bracket link the
+     sentence to the bars, and the words, bar widths and percentages morph to
+     the next step. Callouts inside a panel are shown only on that step. -->
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+  const SVG = "http://www.w3.org/2000/svg";
+
+  document.querySelectorAll(".next-word").forEach((nw) => {
+    const sentence = nw.querySelector(".sentence");
+    const prompt = nw.querySelector(".prompt");
+    const blankEl = nw.querySelector(".blank");
+    const panels = [...nw.querySelectorAll(".candidates")];
+    const stage = nw.querySelector(".stage");
+    nw.classList.add("js");
+
+    const live = document.createElement("div");
+    live.className = "live";
+    for (let i = 0; i < panels[0].querySelectorAll(".row").length; i++) {
+      live.insertAdjacentHTML("beforeend",
+        '<div class="row"><span class="word"></span><span class="bar"><span></span></span><span class="pct"></span></div>');
+    }
+    const notes = document.createElement("div");
+    notes.className = "live-notes";
+    live.appendChild(notes);
+    panels.forEach((p, i) => p.querySelectorAll(".callout-arrow, .callout-box").forEach((el) => {
+      el.dataset.step = i;
+      notes.appendChild(el);
+    }));
+    stage.prepend(live);
+    const rows = [...live.querySelectorAll(".row")];
+
+    const link = document.createElementNS(SVG, "svg");
+    link.setAttribute("class", "read-link");
+    link.setAttribute("aria-hidden", "true");
+    const path = document.createElementNS(SVG, "path");
+    link.appendChild(path);
+    nw.appendChild(link);
+
+    let timers = [], shown = -1, linked = false;
+
+    function later(ms, fn) { timers.push(setTimeout(fn, ms)); }
+
+    function stop() {
+      timers.forEach(clearTimeout);
+      timers = [];
+      sentence.getAnimations().forEach((a) => a.cancel());
+      path.getAnimations().forEach((a) => a.cancel());
+    }
+
+    function drawLink(animate) {
+      const scale = Reveal.getScale();
+      const box = nw.getBoundingClientRect();
+      const lines = sentence.getClientRects();
+      const blank = blankEl.getBoundingClientRect();
+      const x = (lines[0].left - box.left) / scale + 4, arm = 16;
+      const bottom = Math.max(lines[lines.length - 1].bottom, blank.bottom);
+      const top = (bottom - box.top) / scale + 6;
+      const y0 = live.offsetTop + rows[0].offsetTop;
+      const last = rows[rows.length - 1];
+      const y1 = live.offsetTop + last.offsetTop + last.offsetHeight;
+      path.setAttribute("d", `M${x},${top} V${y1} H${x + arm} M${x},${y0} H${x + arm}`);
+      const len = path.getTotalLength();
+      path.style.strokeDasharray = len;
+      link.classList.add("shown");
+      if (animate) {
+        path.animate([{ strokeDashoffset: len }, { strokeDashoffset: 0 }], { duration: 500, easing: "ease-in-out" });
+      }
+      linked = true;
+    }
+
+    function setPct(el, to, animate) {
+      const from = parseFloat(el.textContent) || 0;
+      if (!animate) { el.textContent = to + "%"; return; }
+      const t0 = performance.now();
+      const tick = (t) => {
+        const k = Math.min(1, (t - t0) / 500);
+        el.textContent = Math.round(from + (to - from) * k) + "%";
+        if (k < 1 && shown >= 0) requestAnimationFrame(tick);
+      };
+      requestAnimationFrame(tick);
+    }
+
+    // Swap the bars to panel `step`; words cross-fade, bars and numbers slide
+    function fill(step, animate) {
+      const src = [...panels[step].querySelectorAll(".row")];
+      rows.forEach((row, i) => {
+        const s = src[i];
+        const word = row.querySelector(".word");
+        const text = s.querySelector(".word").textContent;
+        const width = s.querySelector(".bar span").style.width;
+        row.classList.toggle("animate", animate);
+        row.classList.toggle("pick", s.classList.contains("pick"));
+        row.querySelector(".bar span").style.width = width;
+        setPct(row.querySelector(".pct"), parseFloat(width), animate);
+        if (!animate || word.textContent === text) { word.textContent = text; return; }
+        word.animate([{ opacity: 1 }, { opacity: 0 }, { opacity: 1 }], { duration: 400 });
+        later(200, () => { word.textContent = text; });
+      });
+      notes.querySelectorAll("[data-step]").forEach((el) => el.classList.toggle("shown", +el.dataset.step === step));
+      shown = step;
+    }
+
+    // Highlight the sentence, sweeping over the part added since last time
+    function sweep(fromFraction, ms) {
+      sentence.style.backgroundSize = "100% 100%";
+      if (ms) {
+        sentence.animate([{ backgroundSize: `${fromFraction * 100}% 100%` }, { backgroundSize: "100% 100%" }],
+          { duration: ms, easing: "linear" });
+      }
+    }
+
+    function reset() {
+      stop();
+      shown = -1;
+      linked = false;
+      sentence.style.backgroundSize = "";
+      live.classList.remove("shown");
+      link.classList.remove("shown");
+      notes.querySelectorAll(".shown").forEach((el) => el.classList.remove("shown"));
+      rows.forEach((row) => { row.querySelector(".bar span").style.width = "0%"; row.querySelector(".pct").textContent = "0%"; });
+    }
+
+    // Show the state for the current fragment; `forward` animates one step
+    function render(forward) {
+      stop();
+      const f = Reveal.getIndices().f;
+      const step = panels.findIndex((p) => +p.dataset.fragmentIndex === f);
+      if (step < 0) {
+        const keep = f !== undefined && f >= 0 && f >= +prompt.dataset.fragmentIndex;
+        reset();
+        if (keep) sentence.style.backgroundSize = "100% 100%";
+        return;
+      }
+      if (!forward) {
+        sweep(1, 0);
+        live.classList.add("shown");
+        fill(step, false);
+        drawLink(false);
+        return;
+      }
+      if (shown < 0) {
+        // First step: read the whole sentence, link it, then grow the bars
+        reset();
+        sweep(0, 900);
+        later(900, () => drawLink(true));
+        later(1300, () => { live.classList.add("shown"); fill(step, true); });
+        return;
+      }
+      // Later steps: read just the new word, then morph the bars
+      const lines = [...sentence.getClientRects()];
+      const word = nw.querySelector(".add.current-fragment");
+      const total = lines.reduce((w, r) => w + r.width, 0);
+      const added = word ? [...word.getClientRects()].reduce((w, r) => w + r.width, 0) : 0;
+      sweep(Math.max(0, 1 - added / total), 400);
+      later(0, () => drawLink(false));
+      later(400, () => fill(step, true));
+    }
+
+    const here = () => Reveal.getCurrentSlide().contains(nw);
+    Reveal.on("fragmentshown", () => { if (here()) render(true); });
+    Reveal.on("fragmenthidden", () => { if (here()) render(false); });
+    Reveal.on("slidechanged", () => { if (here()) render(false); else reset(); });
+    Reveal.on("ready", () => { if (here()) render(false); });
+    reset();
+  });
+});
+</script>
