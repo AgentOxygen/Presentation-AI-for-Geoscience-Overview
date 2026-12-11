@@ -474,3 +474,262 @@ Probabilities are illustrative.
 
 ::: notes
 :::
+
+## How are LLMs trained?
+
+```{=html}
+<div class="training-wrap">
+<div class="bias-panel fragment" data-fragment-index="3">
+  <h3>Bias in, bias out</h3>
+  <ul>
+    <li class="fragment" data-fragment-index="4"><strong>Inaccurate data:</strong> errors, outdated information and misinformation are all learned as if true.</li>
+    <li class="fragment" data-fragment-index="5"><strong>Over-represented data:</strong> English-language and widely published work dominate the data, so answers tend to default to it.</li>
+    <li class="fragment" data-fragment-index="6"><strong>Under-represented data:</strong> less-documented regions, languages and communities get weaker answers, or misleadingly confident guesses.</li>
+  </ul>
+  <p class="fragment" data-fragment-index="7">A model reflects its training data: whatever is common gets amplified.</p>
+  <p class="fragment detail" data-fragment-index="8">Expect weaker results on niche topics, and creative work that drifts toward the average.</p>
+</div>
+<svg class="training" viewBox="0 0 1200 500" role="img" aria-label="Diagram: training data from web pages, books, scientific papers, code and, for some models, images, about 15 trillion words (tokens), is funneled into a neural network, which is trained in a data center on thousands of GPUs.">
+  <defs><marker id="train-head" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="4" markerHeight="4" orient="auto"><path d="M0,0 L10,5 L0,10 z"/></marker></defs>
+  <g class="sources">
+    <rect class="frame" x="20" y="30" width="320" height="410"/>
+    <text class="head" x="40" y="72">Training data</text>
+    <g class="icon"><rect x="44" y="112" width="38" height="30"/><line x1="44" y1="120" x2="82" y2="120"/><line x1="50" y1="128" x2="74" y2="128"/><line x1="50" y1="135" x2="68" y2="135"/></g><text class="item" x="98" y="135">Web pages</text>
+    <g class="icon"><rect x="48" y="164" width="30" height="30"/><line x1="54" y1="164" x2="54" y2="194"/></g><text class="item" x="98" y="187">Books</text>
+    <g class="icon"><path d="M50,216 h20 l8,8 v22 h-28 z"/><line x1="55" y1="229" x2="72" y2="229"/><line x1="55" y1="236" x2="72" y2="236"/></g><text class="item" x="98" y="239">Scientific papers</text>
+    <g class="icon"><path d="M56,274 l-9,9 l9,9 M70,274 l9,9 l-9,9 M66,271 l-6,24"/></g><text class="item" x="98" y="291">Code</text>
+    <g class="icon"><rect x="44" y="320" width="38" height="30"/><path d="M47,347 l10,-12 l7,7 l6,-5 l9,10"/><circle cx="73" cy="329" r="3"/></g><text class="item" x="98" y="343">Images and figures</text><text class="tokens-note" x="98" y="364">(some models)</text>
+    <text class="tokens" x="40" y="411">~15 trillion words*</text>
+    <text class="tokens-note" x="40" y="432">used to train Meta’s Llama 3</text>
+  </g>
+  <g class="fragment" data-fragment-index="1">
+    <path class="funnel" d="M352,80 L470,212 L470,268 L352,400 Z"/>
+    <circle class="bit" r="2.5" style="offset-path: path('M356,90 L472,240'); animation-delay: -1.16s"/>
+    <circle class="bit" r="2.5" style="offset-path: path('M356,100 L472,240'); animation-delay: -0.54s"/>
+    <circle class="bit" r="2.5" style="offset-path: path('M356,111 L472,240'); animation-delay: -2.34s"/>
+    <circle class="bit" r="2.5" style="offset-path: path('M356,121 L472,240'); animation-delay: -0.26s"/>
+    <circle class="bit" r="2.5" style="offset-path: path('M356,131 L472,240'); animation-delay: -1.92s"/>
+    <circle class="bit" r="2.5" style="offset-path: path('M356,142 L472,240'); animation-delay: -1.32s"/>
+    <circle class="bit" r="2.5" style="offset-path: path('M356,152 L472,240'); animation-delay: -0.20s"/>
+    <circle class="bit" r="2.5" style="offset-path: path('M356,162 L472,240'); animation-delay: -1.82s"/>
+    <circle class="bit" r="2.5" style="offset-path: path('M356,173 L472,240'); animation-delay: -0.14s"/>
+    <circle class="bit" r="2.5" style="offset-path: path('M356,183 L472,240'); animation-delay: -1.56s"/>
+    <circle class="bit" r="2.5" style="offset-path: path('M356,193 L472,240'); animation-delay: -0.26s"/>
+    <circle class="bit" r="2.5" style="offset-path: path('M356,204 L472,240'); animation-delay: -0.32s"/>
+    <circle class="bit" r="2.5" style="offset-path: path('M356,214 L472,240'); animation-delay: -1.52s"/>
+    <circle class="bit" r="2.5" style="offset-path: path('M356,224 L472,240'); animation-delay: -2.98s"/>
+    <circle class="bit" r="2.5" style="offset-path: path('M356,235 L472,240'); animation-delay: -0.44s"/>
+    <circle class="bit" r="2.5" style="offset-path: path('M356,245 L472,240'); animation-delay: -0.80s"/>
+    <circle class="bit" r="2.5" style="offset-path: path('M356,256 L472,240'); animation-delay: -2.26s"/>
+    <circle class="bit" r="2.5" style="offset-path: path('M356,266 L472,240'); animation-delay: -3.42s"/>
+    <circle class="bit" r="2.5" style="offset-path: path('M356,276 L472,240'); animation-delay: -2.08s"/>
+    <circle class="bit" r="2.5" style="offset-path: path('M356,287 L472,240'); animation-delay: -1.42s"/>
+    <circle class="bit" r="2.5" style="offset-path: path('M356,297 L472,240'); animation-delay: -3.52s"/>
+    <circle class="bit" r="2.5" style="offset-path: path('M356,307 L472,240'); animation-delay: -0.16s"/>
+    <circle class="bit" r="2.5" style="offset-path: path('M356,318 L472,240'); animation-delay: -3.10s"/>
+    <circle class="bit" r="2.5" style="offset-path: path('M356,328 L472,240'); animation-delay: -1.04s"/>
+    <circle class="bit" r="2.5" style="offset-path: path('M356,338 L472,240'); animation-delay: -0.52s"/>
+    <circle class="bit" r="2.5" style="offset-path: path('M356,349 L472,240'); animation-delay: -0.42s"/>
+    <circle class="bit" r="2.5" style="offset-path: path('M356,359 L472,240'); animation-delay: -1.12s"/>
+    <circle class="bit" r="2.5" style="offset-path: path('M356,369 L472,240'); animation-delay: -2.94s"/>
+    <circle class="bit" r="2.5" style="offset-path: path('M356,380 L472,240'); animation-delay: -0.66s"/>
+    <circle class="bit" r="2.5" style="offset-path: path('M356,390 L472,240'); animation-delay: -2.10s"/>
+    <g class="links">
+      <line x1="530" y1="153" x2="610" y2="124"/>
+      <line x1="530" y1="153" x2="610" y2="182" class="fire" style="animation-delay: 0.14s"/>
+      <line x1="530" y1="153" x2="610" y2="240"/>
+      <line x1="530" y1="153" x2="610" y2="298" class="fire" style="animation-delay: 0.09s"/>
+      <line x1="530" y1="153" x2="610" y2="356"/>
+      <line x1="530" y1="211" x2="610" y2="124" class="fire" style="animation-delay: 0.09s"/>
+      <line x1="530" y1="211" x2="610" y2="182" class="fire" style="animation-delay: 0.01s"/>
+      <line x1="530" y1="211" x2="610" y2="240"/>
+      <line x1="530" y1="211" x2="610" y2="298"/>
+      <line x1="530" y1="211" x2="610" y2="356" class="fire" style="animation-delay: 0.10s"/>
+      <line x1="530" y1="269" x2="610" y2="124"/>
+      <line x1="530" y1="269" x2="610" y2="182" class="fire" style="animation-delay: 0.14s"/>
+      <line x1="530" y1="269" x2="610" y2="240" class="fire" style="animation-delay: 0.09s"/>
+      <line x1="530" y1="269" x2="610" y2="298"/>
+      <line x1="530" y1="269" x2="610" y2="356"/>
+      <line x1="530" y1="327" x2="610" y2="124" class="fire" style="animation-delay: 0.01s"/>
+      <line x1="530" y1="327" x2="610" y2="182"/>
+      <line x1="530" y1="327" x2="610" y2="240"/>
+      <line x1="530" y1="327" x2="610" y2="298"/>
+      <line x1="530" y1="327" x2="610" y2="356"/>
+      <line x1="610" y1="124" x2="690" y2="124"/>
+      <line x1="610" y1="124" x2="690" y2="182" class="fire" style="animation-delay: 0.73s"/>
+      <line x1="610" y1="124" x2="690" y2="240" class="fire" style="animation-delay: 0.72s"/>
+      <line x1="610" y1="124" x2="690" y2="298" class="fire" style="animation-delay: 0.72s"/>
+      <line x1="610" y1="124" x2="690" y2="356"/>
+      <line x1="610" y1="182" x2="690" y2="124" class="fire" style="animation-delay: 0.80s"/>
+      <line x1="610" y1="182" x2="690" y2="182" class="fire" style="animation-delay: 0.76s"/>
+      <line x1="610" y1="182" x2="690" y2="240"/>
+      <line x1="610" y1="182" x2="690" y2="298"/>
+      <line x1="610" y1="182" x2="690" y2="356"/>
+      <line x1="610" y1="240" x2="690" y2="124"/>
+      <line x1="610" y1="240" x2="690" y2="182" class="fire" style="animation-delay: 0.71s"/>
+      <line x1="610" y1="240" x2="690" y2="240" class="fire" style="animation-delay: 0.71s"/>
+      <line x1="610" y1="240" x2="690" y2="298" class="fire" style="animation-delay: 0.78s"/>
+      <line x1="610" y1="240" x2="690" y2="356"/>
+      <line x1="610" y1="298" x2="690" y2="124"/>
+      <line x1="610" y1="298" x2="690" y2="182" class="fire" style="animation-delay: 0.72s"/>
+      <line x1="610" y1="298" x2="690" y2="240" class="fire" style="animation-delay: 0.71s"/>
+      <line x1="610" y1="298" x2="690" y2="298"/>
+      <line x1="610" y1="298" x2="690" y2="356" class="fire" style="animation-delay: 0.77s"/>
+      <line x1="610" y1="356" x2="690" y2="124"/>
+      <line x1="610" y1="356" x2="690" y2="182"/>
+      <line x1="610" y1="356" x2="690" y2="240"/>
+      <line x1="610" y1="356" x2="690" y2="298" class="fire" style="animation-delay: 0.76s"/>
+      <line x1="610" y1="356" x2="690" y2="356"/>
+      <line x1="690" y1="124" x2="770" y2="182"/>
+      <line x1="690" y1="124" x2="770" y2="240"/>
+      <line x1="690" y1="124" x2="770" y2="298"/>
+      <line x1="690" y1="182" x2="770" y2="182" class="fire" style="animation-delay: 1.33s"/>
+      <line x1="690" y1="182" x2="770" y2="240" class="fire" style="animation-delay: 1.37s"/>
+      <line x1="690" y1="182" x2="770" y2="298"/>
+      <line x1="690" y1="240" x2="770" y2="182" class="fire" style="animation-delay: 1.32s"/>
+      <line x1="690" y1="240" x2="770" y2="240" class="fire" style="animation-delay: 1.32s"/>
+      <line x1="690" y1="240" x2="770" y2="298"/>
+      <line x1="690" y1="298" x2="770" y2="182"/>
+      <line x1="690" y1="298" x2="770" y2="240"/>
+      <line x1="690" y1="298" x2="770" y2="298" class="fire" style="animation-delay: 1.42s"/>
+      <line x1="690" y1="356" x2="770" y2="182"/>
+      <line x1="690" y1="356" x2="770" y2="240" class="fire" style="animation-delay: 1.33s"/>
+      <line x1="690" y1="356" x2="770" y2="298"/>
+    </g>
+    <g class="nodes">
+      <circle cx="530" cy="153" r="14" style="animation-delay: 0.00s"/>
+      <circle cx="530" cy="211" r="14" style="animation-delay: 0.08s"/>
+      <circle cx="530" cy="269" r="14" style="animation-delay: 0.16s"/>
+      <circle cx="530" cy="327" r="14" style="animation-delay: 0.24s"/>
+      <circle cx="610" cy="124" r="14" style="animation-delay: 0.35s"/>
+      <circle cx="610" cy="182" r="14" style="animation-delay: 0.43s"/>
+      <circle cx="610" cy="240" r="14" style="animation-delay: 0.51s"/>
+      <circle cx="610" cy="298" r="14" style="animation-delay: 0.59s"/>
+      <circle cx="610" cy="356" r="14" style="animation-delay: 0.67s"/>
+      <circle cx="690" cy="124" r="14" style="animation-delay: 0.70s"/>
+      <circle cx="690" cy="182" r="14" style="animation-delay: 0.78s"/>
+      <circle cx="690" cy="240" r="14" style="animation-delay: 0.86s"/>
+      <circle cx="690" cy="298" r="14" style="animation-delay: 0.94s"/>
+      <circle cx="690" cy="356" r="14" style="animation-delay: 1.02s"/>
+      <circle cx="770" cy="182" r="14" style="animation-delay: 1.05s"/>
+      <circle cx="770" cy="240" r="14" style="animation-delay: 1.13s"/>
+      <circle cx="770" cy="298" r="14" style="animation-delay: 1.21s"/>
+    </g>
+    <text class="head" x="650" y="404" text-anchor="middle">Neural network</text>
+    <text class="caption" x="650" y="429" text-anchor="middle">Learns by predicting the next word,</text>
+    <text class="caption" x="650" y="451" text-anchor="middle">then checking it against the source text,</text>
+    <text class="caption" x="650" y="473" text-anchor="middle">billions of times</text>
+  </g>
+  <g class="fragment" data-fragment-index="2">
+    <line class="arrow" x1="808" y1="240" x2="878" y2="240" marker-end="url(#train-head)"/>
+    <g class="racks" transform="translate(0,-16)">
+      <rect class="rack" x="900" y="100" width="82" height="280"/>
+      <rect class="unit" x="908" y="112" width="66" height="22"/>
+      <circle class="led alt" cx="918" cy="123" r="3" style="animation-delay: 0.00s"/>
+      <circle class="led" cx="928" cy="123" r="3" style="animation-delay: 0.61s"/>
+      <rect class="unit" x="908" y="141" width="66" height="22"/>
+      <circle class="led" cx="918" cy="152" r="3" style="animation-delay: 0.37s"/>
+      <circle class="led" cx="928" cy="152" r="3" style="animation-delay: 0.98s"/>
+      <rect class="unit" x="908" y="170" width="66" height="22"/>
+      <circle class="led" cx="918" cy="181" r="3" style="animation-delay: 0.74s"/>
+      <circle class="led alt" cx="928" cy="181" r="3" style="animation-delay: 1.35s"/>
+      <rect class="unit" x="908" y="199" width="66" height="22"/>
+      <circle class="led alt" cx="918" cy="210" r="3" style="animation-delay: 1.11s"/>
+      <circle class="led" cx="928" cy="210" r="3" style="animation-delay: 1.72s"/>
+      <rect class="unit" x="908" y="228" width="66" height="22"/>
+      <circle class="led" cx="918" cy="239" r="3" style="animation-delay: 1.48s"/>
+      <circle class="led" cx="928" cy="239" r="3" style="animation-delay: 2.09s"/>
+      <rect class="unit" x="908" y="257" width="66" height="22"/>
+      <circle class="led" cx="918" cy="268" r="3" style="animation-delay: 1.85s"/>
+      <circle class="led alt" cx="928" cy="268" r="3" style="animation-delay: 0.06s"/>
+      <rect class="unit" x="908" y="286" width="66" height="22"/>
+      <circle class="led alt" cx="918" cy="297" r="3" style="animation-delay: 2.22s"/>
+      <circle class="led" cx="928" cy="297" r="3" style="animation-delay: 0.43s"/>
+      <rect class="unit" x="908" y="315" width="66" height="22"/>
+      <circle class="led" cx="918" cy="326" r="3" style="animation-delay: 0.19s"/>
+      <circle class="led" cx="928" cy="326" r="3" style="animation-delay: 0.80s"/>
+      <rect class="unit" x="908" y="344" width="66" height="22"/>
+      <circle class="led" cx="918" cy="355" r="3" style="animation-delay: 0.56s"/>
+      <circle class="led alt" cx="928" cy="355" r="3" style="animation-delay: 1.17s"/>
+      <rect class="rack" x="996" y="100" width="82" height="280"/>
+      <rect class="unit" x="1004" y="112" width="66" height="22"/>
+      <circle class="led" cx="1014" cy="123" r="3" style="animation-delay: 0.93s"/>
+      <circle class="led" cx="1024" cy="123" r="3" style="animation-delay: 1.54s"/>
+      <rect class="unit" x="1004" y="141" width="66" height="22"/>
+      <circle class="led" cx="1014" cy="152" r="3" style="animation-delay: 1.30s"/>
+      <circle class="led alt" cx="1024" cy="152" r="3" style="animation-delay: 1.91s"/>
+      <rect class="unit" x="1004" y="170" width="66" height="22"/>
+      <circle class="led alt" cx="1014" cy="181" r="3" style="animation-delay: 1.67s"/>
+      <circle class="led" cx="1024" cy="181" r="3" style="animation-delay: 2.28s"/>
+      <rect class="unit" x="1004" y="199" width="66" height="22"/>
+      <circle class="led" cx="1014" cy="210" r="3" style="animation-delay: 2.04s"/>
+      <circle class="led" cx="1024" cy="210" r="3" style="animation-delay: 0.25s"/>
+      <rect class="unit" x="1004" y="228" width="66" height="22"/>
+      <circle class="led" cx="1014" cy="239" r="3" style="animation-delay: 0.01s"/>
+      <circle class="led alt" cx="1024" cy="239" r="3" style="animation-delay: 0.62s"/>
+      <rect class="unit" x="1004" y="257" width="66" height="22"/>
+      <circle class="led alt" cx="1014" cy="268" r="3" style="animation-delay: 0.38s"/>
+      <circle class="led" cx="1024" cy="268" r="3" style="animation-delay: 0.99s"/>
+      <rect class="unit" x="1004" y="286" width="66" height="22"/>
+      <circle class="led" cx="1014" cy="297" r="3" style="animation-delay: 0.75s"/>
+      <circle class="led" cx="1024" cy="297" r="3" style="animation-delay: 1.36s"/>
+      <rect class="unit" x="1004" y="315" width="66" height="22"/>
+      <circle class="led" cx="1014" cy="326" r="3" style="animation-delay: 1.12s"/>
+      <circle class="led alt" cx="1024" cy="326" r="3" style="animation-delay: 1.73s"/>
+      <rect class="unit" x="1004" y="344" width="66" height="22"/>
+      <circle class="led alt" cx="1014" cy="355" r="3" style="animation-delay: 1.49s"/>
+      <circle class="led" cx="1024" cy="355" r="3" style="animation-delay: 2.10s"/>
+      <rect class="rack" x="1092" y="100" width="82" height="280"/>
+      <rect class="unit" x="1100" y="112" width="66" height="22"/>
+      <circle class="led" cx="1110" cy="123" r="3" style="animation-delay: 1.86s"/>
+      <circle class="led alt" cx="1120" cy="123" r="3" style="animation-delay: 0.07s"/>
+      <rect class="unit" x="1100" y="141" width="66" height="22"/>
+      <circle class="led alt" cx="1110" cy="152" r="3" style="animation-delay: 2.23s"/>
+      <circle class="led" cx="1120" cy="152" r="3" style="animation-delay: 0.44s"/>
+      <rect class="unit" x="1100" y="170" width="66" height="22"/>
+      <circle class="led" cx="1110" cy="181" r="3" style="animation-delay: 0.20s"/>
+      <circle class="led" cx="1120" cy="181" r="3" style="animation-delay: 0.81s"/>
+      <rect class="unit" x="1100" y="199" width="66" height="22"/>
+      <circle class="led" cx="1110" cy="210" r="3" style="animation-delay: 0.57s"/>
+      <circle class="led alt" cx="1120" cy="210" r="3" style="animation-delay: 1.18s"/>
+      <rect class="unit" x="1100" y="228" width="66" height="22"/>
+      <circle class="led alt" cx="1110" cy="239" r="3" style="animation-delay: 0.94s"/>
+      <circle class="led" cx="1120" cy="239" r="3" style="animation-delay: 1.55s"/>
+      <rect class="unit" x="1100" y="257" width="66" height="22"/>
+      <circle class="led" cx="1110" cy="268" r="3" style="animation-delay: 1.31s"/>
+      <circle class="led" cx="1120" cy="268" r="3" style="animation-delay: 1.92s"/>
+      <rect class="unit" x="1100" y="286" width="66" height="22"/>
+      <circle class="led" cx="1110" cy="297" r="3" style="animation-delay: 1.68s"/>
+      <circle class="led alt" cx="1120" cy="297" r="3" style="animation-delay: 2.29s"/>
+      <rect class="unit" x="1100" y="315" width="66" height="22"/>
+      <circle class="led alt" cx="1110" cy="326" r="3" style="animation-delay: 2.05s"/>
+      <circle class="led" cx="1120" cy="326" r="3" style="animation-delay: 0.26s"/>
+      <rect class="unit" x="1100" y="344" width="66" height="22"/>
+      <circle class="led" cx="1110" cy="355" r="3" style="animation-delay: 0.02s"/>
+      <circle class="led" cx="1120" cy="355" r="3" style="animation-delay: 0.63s"/>
+    </g>
+    <text class="head" x="1036" y="404" text-anchor="middle">Data center</text>
+    <text class="caption" x="1036" y="429" text-anchor="middle">Training takes weeks to months</text>
+    <text class="caption" x="1036" y="451" text-anchor="middle">and runs on thousands of GPUs</text>
+  </g>
+  <rect class="fog fragment" data-fragment-index="3" x="352" y="0" width="848" height="500"/>
+  <g class="source">
+    <text x="1196" y="499">*Counted in tokens, which are words or pieces of words. Source: Llama Team, AI @ Meta (2024). <tspan font-style="italic">The Llama 3 herd of models</tspan>. <a href="https://arxiv.org/abs/2407.21783" target="_blank"><tspan class="link">arXiv:2407.21783</tspan></a></text>
+  </g>
+</svg>
+</div>
+```
+
+::: notes
+- Training data: an enormous mix of text (web pages, books, scientific papers, code) and, for some models, images. Meta reports pretraining Llama 3 on about 15 trillion tokens (a token is a word or piece of a word).
+- The asterisk: the 15 trillion figure counts tokens (words or pieces of words), so the true word count is somewhat lower. Llama 3's count is text only; images apply to some other models.
+- Click 1: the data is fed through a neural network, which practices exactly what we saw on the next-word slide: guess the next word, check against the real text, adjust, billions of times.
+- Click 2: that practice takes enormous computing power. It runs in data centers on thousands of specialized chips (GPUs) for weeks to months. Meta used up to about 16,000 GPUs for the largest Llama 3 model.
+- Click 3: the diagram freezes and fades behind a panel on bias; only the training data stays in focus, because that is where bias comes from.
+- Click 4, inaccurate data: the web contains errors and outdated science, and the model has no way to tell them from good sources.
+- Click 5, over-represented data: most text online is in English and comes from well-funded institutions, so "typical" answers lean toward heavily studied places.
+- Click 6, under-represented data: regions, languages and communities with little published material get thinner answers, and the model tends to fill gaps with plausible-sounding guesses.
+- Click 7: the model mirrors its data, so whatever is most common in it gets reinforced in the answers.
+- Click 8: the practical consequence. Predicting the most likely next word pulls answers toward the typical, so rare topics get thin coverage and creative output drifts toward the average.
+- Reference: Llama Team, AI @ Meta (2024). The Llama 3 herd of models. arXiv:2407.21783. https://arxiv.org/abs/2407.21783
+:::

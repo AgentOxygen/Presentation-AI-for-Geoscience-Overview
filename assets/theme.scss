@@ -499,6 +499,201 @@ $flow-border: 3px;
   }
 }
 
+// How-LLMs-are-trained diagram: training data box, funnel into a neural
+// network (pulsing nodes, flowing data dots) and a data center of racks with
+// blinking lights. Plain SVG + CSS; motion is off for reduced-motion users.
+.reveal svg.training {
+  display: block;
+  width: 100%;
+  margin-top: 0.3em;
+
+  .frame {
+    fill: rgba($ut-warm-gray, 0.25);
+    stroke: $ut-charcoal;
+    stroke-width: 3;
+  }
+
+  .head {
+    font-size: 28px;
+    font-weight: 700;
+    fill: $ut-charcoal;
+  }
+
+  .item {
+    font-size: 23px;
+    fill: $ut-charcoal;
+  }
+
+  .icon * {
+    fill: none;
+    stroke: $ut-blue;
+    stroke-width: 2.5;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  .tokens {
+    font-size: 30px;
+    font-weight: 700;
+    fill: $ut-burnt-orange;
+  }
+
+  .tokens-note,
+  .caption {
+    font-size: 19px;
+    fill: lighten($ut-charcoal, 15%);
+  }
+
+  .funnel {
+    fill: rgba($ut-slate, 0.35);
+  }
+
+  .bit {
+    fill: $ut-burnt-orange;
+    animation: train-flow 3.6s linear infinite;
+  }
+
+  // Translucent white over everything but the training data box
+  .fog {
+    fill: rgba(#ffffff, 0.82);
+  }
+
+  .links line {
+    stroke: rgba($ut-slate, 0.7);
+    stroke-width: 1.5;
+  }
+
+  // Connections that light up as a signal passes forward through the network
+  .links line.fire {
+    animation: train-fire 2.6s step-end infinite;
+  }
+
+  .nodes circle {
+    fill: $ut-blue;
+    stroke: #ffffff;
+    stroke-width: 3;
+    animation: train-pulse 1.6s ease-in-out infinite;
+  }
+
+  .arrow {
+    stroke: $ut-charcoal;
+    stroke-width: 6;
+  }
+
+  marker path {
+    fill: $ut-charcoal;
+  }
+
+  .rack {
+    fill: $ut-charcoal;
+  }
+
+  .unit {
+    fill: lighten($ut-charcoal, 10%);
+  }
+
+  .led {
+    fill: $ut-light-green;
+    animation: train-blink 2.4s steps(1) infinite;
+  }
+
+  .led.alt {
+    fill: $ut-orange;
+  }
+
+  .source text {
+    font-size: 12px;
+    text-anchor: end;
+    fill: lighten($ut-charcoal, 15%);
+  }
+
+  .source .link {
+    fill: $ut-blue;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .nodes circle,
+    .links line.fire,
+    .led {
+      animation: none;
+    }
+
+    .bit {
+      display: none;
+    }
+  }
+}
+
+@keyframes train-pulse {
+  0%, 100% { fill: $ut-blue; }
+  50% { fill: $ut-burnt-orange; }
+}
+
+@keyframes train-flow {
+  from { offset-distance: 0%; }
+  to { offset-distance: 100%; }
+}
+
+// On for the first 0.5 s of each 2.6 s cycle, switching without a fade
+@keyframes train-fire {
+  0% { stroke: $ut-burnt-orange; stroke-width: 3; }
+  19%, 100% { stroke: rgba($ut-slate, 0.7); stroke-width: 1.5; }
+}
+
+@keyframes train-blink {
+  0%, 100% { opacity: 1; }
+  40% { opacity: 0.25; }
+  70% { opacity: 1; }
+}
+
+// Bias panel laid over the training diagram's network and data center. It
+// sits before the SVG so that, once shown, it can pause the SVG's animations.
+.reveal .training-wrap {
+  position: relative;
+}
+
+.reveal .bias-panel {
+  position: absolute;
+  z-index: 1;
+  top: 4%;
+  left: 33%;
+  width: 64%;
+  padding: 0.5em 0.8em;
+  border-left: 0.25em solid $ut-burnt-orange;
+  background: mix($ut-warm-gray, #ffffff, 30%);
+  font-size: 0.62em;
+  line-height: 1.35;
+
+  h3 {
+    margin: 0 0 0.4em;
+    color: $ut-burnt-orange;
+    font-size: 1.4em;
+  }
+
+  ul {
+    margin: 0;
+    padding-left: 1.1em;
+  }
+
+  li + li {
+    margin-top: 0.4em;
+  }
+
+  p {
+    margin: 0.6em 0 0;
+    font-weight: 600;
+  }
+
+  p.detail {
+    margin-top: 0.3em;
+    font-weight: 400;
+  }
+}
+
+.reveal .bias-panel.visible ~ svg.training * {
+  animation-play-state: paused;
+}
+
 // Small right-aligned source citation under a chart or figure
 .reveal .source-note {
   margin-top: 0.4em;
