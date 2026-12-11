@@ -109,6 +109,30 @@ $presentation-h3-font-size: 1.1em;
   }
 }
 
+// Closing slide: a large title over the same burnt-orange band as the title
+// slide, then contact details
+.reveal .slides section.closing {
+  h2 {
+    margin-top: 3.2em;
+    padding-top: 0.5em;
+    border-top: 16px solid $ut-burnt-orange;
+    font-size: 2.1em;
+  }
+
+  h2::after {
+    display: none;
+  }
+
+  .contact {
+    margin-top: 0.8em;
+    font-size: 1.1em;
+  }
+
+  .email {
+    color: $ut-burnt-orange;
+  }
+}
+
 // Section dividers: `# Title {.section-divider background-color="#bf5700"}`
 .reveal .slides section.section-divider h1 {
   color: #ffffff;

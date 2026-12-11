@@ -853,3 +853,19 @@ Sources: [tech.utexas.edu/ai](https://tech.utexas.edu/ai) and [tech.utexas.edu/a
 - Data classes, from the UT Information Security Office's Data Classification Standard: Confidential is data protected by federal or state law, UT rules, or contract; Controlled is non-public data that could still be released under the Texas Public Information Act; Published is everything else. https://security.utexas.edu/policies/data_classification
 - Check before presenting: this list was pulled on December 10, 2026 and changes often.
 :::
+
+## Thank You {.closing}
+
+```{=html}
+<!-- The address is assembled in the browser so it never appears whole in the
+     page source, where spam bots harvest addresses. Without JS the fallback
+     text is still readable. -->
+<p class="contact"><a class="email" data-user="cameron.cummins" data-domain="utexas.edu">cameron.cummins [at] utexas.edu</a></p>
+<script>
+document.querySelectorAll(".email[data-user]").forEach((a) => {
+  const addr = a.dataset.user + "@" + a.dataset.domain;
+  a.textContent = addr;
+  a.href = "mail" + "to:" + addr;
+});
+</script>
+```
