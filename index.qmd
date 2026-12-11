@@ -733,3 +733,32 @@ Probabilities are illustrative.
 - Click 8: the practical consequence. Predicting the most likely next word pulls answers toward the typical, so rare topics get thin coverage and creative output drifts toward the average.
 - Reference: Llama Team, AI @ Meta (2024). The Llama 3 herd of models. arXiv:2407.21783. https://arxiv.org/abs/2407.21783
 :::
+
+## AI Accountability
+
+```{=html}
+<div class="pros-cons">
+  <div class="head pro-head">Pros</div>
+  <div class="head con-head">Cons</div>
+  <div class="pro fragment" data-fragment-index="1">AI can be a vast knowledge base.</div>
+  <div class="con fragment" data-fragment-index="2">It can give you a false sense of expertise.</div>
+  <div class="pro fragment" data-fragment-index="3">Guardrails and testing systems can be used.</div>
+  <div class="con fragment" data-fragment-index="4">Those systems can (and do) fail.</div>
+  <div class="pro fragment" data-fragment-index="5">Frontier models are usually very accurate.</div>
+  <div class="con fragment" data-fragment-index="6">But not all of the time.</div>
+  <div class="pro fragment" data-fragment-index="7">AI can do tedious, busy work.</div>
+  <div class="con fragment" data-fragment-index="8">Less rest for your mind, less reward for the work.</div>
+</div>
+```
+
+::: {.takeaway .fragment fragment-index=9}
+Bottom line: you own every bit of the output, even if it was generated. Knowing what needs scrutiny and what can be relaxed takes practice and careful planning.
+:::
+
+::: notes
+- Each pro is paired with its con. A vast knowledge base gives easy, fluent answers, and easy answers can feel like understanding; that false confidence is riskiest outside your own field, where you can't catch the mistakes.
+- Guardrails and testing reduce problems but do not remove them, and failures do happen in practice.
+- "Most of the time" is the trap: high accuracy makes it easy to stop checking.
+- Tedious work used to give your mind time to rest, and long effort on a problem brought a sense of reward. Hand off the busy work and both can disappear, which can lead to burnout.
+- Bottom line: responsibility stays with you, the author, whether you wrote it or a model did.
+:::

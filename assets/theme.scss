@@ -694,6 +694,46 @@ $flow-border: 3px;
   animation-play-state: paused;
 }
 
+// Pros and cons chart: a two-column grid of paired rows (`.pro`, `.con`)
+// under `.head` labels
+.reveal .pros-cons {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.3em 0.6em;
+  margin-top: 0.5em;
+  font-size: 0.68em;
+
+  .head {
+    padding: 0.2em 0.6em;
+    font-weight: 700;
+    color: #ffffff;
+  }
+
+  .pro-head {
+    background: $ut-green;
+  }
+
+  .con-head {
+    background: $alert-red;
+  }
+
+  .pro,
+  .con {
+    padding: 0.4em 0.7em;
+    border-left: 0.25em solid;
+  }
+
+  .pro {
+    border-color: $ut-green;
+    background: rgba($ut-green, 0.1);
+  }
+
+  .con {
+    border-color: $alert-red;
+    background: rgba($alert-red, 0.08);
+  }
+}
+
 // Small right-aligned source citation under a chart or figure
 .reveal .source-note {
   margin-top: 0.4em;
