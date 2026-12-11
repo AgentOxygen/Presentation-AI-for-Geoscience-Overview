@@ -329,3 +329,41 @@ Probabilities are illustrative.
 - It learned those scores by reading an enormous amount of text and practicing this guess billions of times.
 - Longer answers are just this step repeated: each new word becomes part of the text it reads next.
 :::
+
+## Using the Web Chat
+
+:::: columns
+::: {.column width="56%"}
+```{=html}
+<div class="chat-demo">
+  <div class="msg system hideable"><div class="who">System prompt · set by the provider, usually hidden</div><p>You are a helpful assistant. Answer clearly and briefly, and say so when you are unsure.</p></div>
+  <div class="msg user"><div class="who">User</div><p>What is an igneous rock?</p></div>
+  <div class="msg post hideable"><div class="who">Added behind the scenes · simplified</div><p>Your response:</p></div>
+  <div class="sep"></div>
+  <div class="model">
+    <div class="transcript">
+      <div class="view-label fold">What the model sees</div>
+      <div class="who llm-label">LLM</div>
+      <p class="ctx fold"><b>System:</b> You are a helpful assistant. Answer clearly and briefly, and say so when you are unsure.</p>
+      <p class="ctx fold"><b>User:</b> What is an igneous rock?</p>
+      <p class="last"><span class="ctx resp-label"><b>Your response: </b></span><span class="ctx gen">An igneous rock forms when molten rock, called magma or lava, cools and hardens.</span></p>
+    </div>
+  </div>
+  <span class="fragment step" data-fragment-index="1"></span>
+  <span class="fragment step" data-fragment-index="2"></span>
+</div>
+```
+:::
+
+::: {.column width="44%"}
+::: commentary
+- Chat models are trained to play the assistant's role in this transcript.
+:::
+:::
+::::
+
+::: notes
+- Click 1: the hidden parts fade away and, below the line, the conversation appears as one plain transcript, which is what the model actually receives. The system prompt and the "Your response:" marker are added by the provider; real systems use special marker tokens rather than this exact text.
+- Click 2: the model reads the whole transcript, then writes its reply one word at a time, each new word joining what it reads next. It stops when it predicts an "end of turn" marker.
+- When the reply is finished, the transcript turns into the chat window's response bubble: only the reply is shown to you.
+:::

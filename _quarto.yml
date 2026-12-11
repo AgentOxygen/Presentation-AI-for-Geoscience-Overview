@@ -29,5 +29,7 @@ format:
     template-partials:
       - assets/title-slide.html
     pdf-separate-fragments: false
-    # Reading animation for the next-word slide
-    include-after-body: assets/next-word.html
+    # Reading animations for the next-word and web chat slides
+    include-after-body:
+      - assets/next-word.html
+      - assets/web-chat.html

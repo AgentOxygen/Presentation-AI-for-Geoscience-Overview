@@ -1,0 +1,120 @@
+<!-- Web chat slide, driven by two empty `.step` fragments:
+     step 1  hidden parts collapse; a dashed line and the transcript the model
+             sees appear under the user message (`.seeing`)
+     step 2  the model reads the transcript (word-by-word highlight) and writes
+             the `.gen` reply one word at a time. The "Your response:" label
+             then shrinks away so the reply slides into its place (`.unlabeled`),
+             the rest of the transcript folds away as the box becomes the
+             response bubble (`.answered`), and the reply fades into the normal
+             font (`.plain`)
+     Going back or jumping in shows each state without animating. -->
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+  const READ_MS = 45, WORD_MS = 420;
+
+  // Wrap each word of the text inside `el` (including nested tags) in a span,
+  // keeping the preceding space (and any trailing one) with the word so
+  // highlights run together
+  function tokenize(el) {
+    [...el.childNodes].forEach((node) => {
+      if (node.nodeType === Node.ELEMENT_NODE) return tokenize(node);
+      if (node.nodeType !== Node.TEXT_NODE) return;
+      const frag = document.createDocumentFragment();
+      (node.textContent.match(/\s*\S+(\s+$)?|\s+$/g) || []).forEach((w) => {
+        if (!w.trim()) return frag.append(w);
+        const span = document.createElement("span");
+        span.className = "tok";
+        span.textContent = w;
+        frag.append(span);
+      });
+      node.replaceWith(frag);
+    });
+  }
+
+  document.querySelectorAll(".chat-demo").forEach((demo) => {
+    demo.querySelectorAll(".ctx").forEach(tokenize);
+    const steps = [...demo.querySelectorAll(".step")];
+    const context = [...demo.querySelectorAll(".ctx:not(.gen) .tok")];
+    const gen = demo.querySelector(".gen");
+    const reply = [...gen.querySelectorAll(".tok")];
+    const folds = [...demo.querySelectorAll(".transcript .fold")];
+    const label = demo.querySelector(".resp-label");
+    const PHASES = ["unlabeled", "answered", "plain"];
+    let timers = [];
+
+    function words(done) {
+      context.forEach((t) => t.classList.toggle("read", done));
+      reply.forEach((t) => {
+        t.classList.remove("new");
+        t.classList.toggle("read", done);
+        t.classList.toggle("hidden", !done);
+      });
+    }
+
+    function play() {
+      let t = 0;
+      context.forEach((tok) => timers.push(setTimeout(() => tok.classList.add("read"), (t += READ_MS))));
+      t += 300;
+      reply.forEach((tok, i) => {
+        timers.push(setTimeout(() => {
+          if (i) reply[i - 1].classList.remove("new");
+          tok.classList.remove("hidden");
+          tok.classList.add("new");
+        }, (t += WORD_MS)));
+        timers.push(setTimeout(() => tok.classList.add("read"), t + WORD_MS * 0.6));
+      });
+      timers.push(setTimeout(() => reply[reply.length - 1].classList.remove("new"), t + WORD_MS));
+      timers.push(setTimeout(unlabel, (t += WORD_MS + 500)));
+      timers.push(setTimeout(answer, (t += 800)));
+      timers.push(setTimeout(plain, (t += 1000)));
+    }
+
+    // Shrink the "Your response:" label from its real width to nothing, so the
+    // reply slides left into its place
+    function unlabel() {
+      label.style.maxWidth = `${label.scrollWidth}px`;
+      demo.offsetHeight;
+      label.style.maxWidth = "";
+      demo.classList.add("unlabeled");
+    }
+
+    // Fold the rest of the transcript away from each part's real height, so
+    // the collapse starts at once
+    function answer() {
+      folds.forEach((el) => { el.style.maxHeight = `${el.scrollHeight}px`; });
+      demo.offsetHeight;
+      folds.forEach((el) => { el.style.maxHeight = "0px"; });
+      demo.classList.add("answered");
+    }
+
+    // Cross-fade the reply from the transcript font to the chat font
+    function plain() {
+      gen.animate([{ opacity: 1 }, { opacity: 0, offset: 0.5 }, { opacity: 1 }], { duration: 600 });
+      timers.push(setTimeout(() => demo.classList.add("plain"), 300));
+    }
+
+    function render(animate) {
+      timers.forEach(clearTimeout);
+      timers = [];
+      const step = steps.filter((s) => s.classList.contains("visible")).length;
+      if (!animate) {
+        // Jump straight to the state, without transitions
+        demo.querySelectorAll("*").forEach((el) => { el.style.transition = "none"; });
+        requestAnimationFrame(() => requestAnimationFrame(() =>
+          demo.querySelectorAll("*").forEach((el) => { el.style.transition = ""; })));
+      }
+      folds.forEach((el) => { el.style.maxHeight = ""; });
+      demo.classList.toggle("seeing", step >= 1);
+      PHASES.forEach((c) => demo.classList.toggle(c, step >= 2 && !animate));
+      words(step >= 2 && !animate);
+      if (step >= 2 && animate) play();
+    }
+
+    const here = () => Reveal.getCurrentSlide().contains(demo);
+    Reveal.on("fragmentshown", (e) => { if (here()) render(true); });
+    Reveal.on("fragmenthidden", (e) => { if (here()) render(false); });
+    Reveal.on("slidechanged", () => render(false));
+    Reveal.on("ready", () => render(false));
+  });
+});
+</script>

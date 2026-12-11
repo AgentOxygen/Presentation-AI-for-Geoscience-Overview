@@ -794,3 +794,231 @@ $flow-border: 3px;
 .reveal .next-word + .source-note {
   text-align: left;
 }
+
+// Web chat demo, one column that changes in place. assets/web-chat.html sets
+// `.seeing` (hidden parts collapse, a dashed line and the transcript the model
+// sees appear under the user message), then once the reply is written
+// `.unlabeled` (the "Your response:" label shrinks away), `.answered` (the rest of the
+// transcript folds away, the box becomes the response bubble and the line
+// goes) and `.plain` (the reply switches to the normal font). It also splits
+// the transcript's `.ctx` text into words, highlights them as "read", and
+// writes the `.gen` reply word by word.
+.reveal .chat-demo {
+  display: flex;
+  flex-direction: column;
+  margin-top: 0.4em;
+  font-size: 0.6em;
+  line-height: 1.4;
+
+  p {
+    margin: 0;
+  }
+
+  .step {
+    display: none;
+  }
+
+  .view-label {
+    margin-bottom: 0.5em;
+    font-size: 0.84em;
+    font-weight: 700;
+    color: $ut-burnt-orange;
+  }
+
+  .msg {
+    margin-bottom: 0.6em;
+    padding: 0.5em 0.8em;
+  }
+
+  .who {
+    margin-bottom: 0.2em;
+    font-size: 0.75em;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: lighten($ut-charcoal, 15%);
+  }
+
+  // Parts the provider adds behind the scenes
+  .system,
+  .post {
+    border: 2px dashed $ut-slate;
+    color: lighten($ut-charcoal, 15%);
+    font-style: italic;
+  }
+
+  .user {
+    align-self: flex-end;
+    max-width: 80%;
+    background: rgba($ut-warm-gray, 0.6);
+  }
+
+  // Collapsing pieces: fade first, then close up the space
+  .hideable,
+  .sep,
+  .model,
+  .transcript,
+  .fold,
+  .llm-label {
+    overflow: hidden;
+    transition: opacity 0.4s, max-height 0.5s 0.3s, margin 0.5s 0.3s, padding 0.5s 0.3s, border-width 0.5s 0.3s;
+  }
+
+  .hideable {
+    max-height: 8em;
+  }
+
+  &.seeing .hideable {
+    max-height: 0;
+    margin: 0;
+    padding-top: 0;
+    padding-bottom: 0;
+    border-width: 0;
+    opacity: 0;
+  }
+
+  .sep {
+    max-height: 0;
+    margin: 0;
+    border-top: 2px dashed $ut-charcoal;
+    opacity: 0;
+  }
+
+  &.seeing .sep {
+    max-height: 1em;
+    margin: 0.3em 0 0.9em;
+    opacity: 1;
+  }
+
+  &.answered .sep {
+    max-height: 0;
+    margin: 0;
+    opacity: 0;
+  }
+
+  .model {
+    max-height: 0;
+    border: 2px solid $ut-charcoal;
+    opacity: 0;
+    transition: opacity 0.4s 0.5s, max-height 0.6s 0.3s, border-color 0.5s, box-shadow 0.5s;
+  }
+
+  &.seeing .model {
+    max-height: 16em;
+    opacity: 1;
+  }
+
+  &.answered .model {
+    border-color: transparent;
+    border-left: 0.3em solid $ut-burnt-orange;
+    box-shadow: 0 0 0 2px rgba($ut-charcoal, 0.15);
+  }
+
+  .transcript {
+    padding: 0.7em 0.9em;
+    font-family: "DejaVu Sans Mono", Menlo, Consolas, monospace;
+    font-size: 0.95em;
+
+    .view-label,
+    .who {
+      font-family: $font-family-sans-serif;
+    }
+
+    .view-label {
+      font-size: 0.84em;
+    }
+
+    p + p {
+      margin-top: 0.8em;
+    }
+  }
+
+  .fold {
+    max-height: 8em;
+    transition: opacity 0.25s, max-height 0.45s ease-in-out, margin 0.45s ease-in-out;
+  }
+
+  .llm-label {
+    max-height: 0;
+    margin: 0;
+    opacity: 0;
+  }
+
+  // Shrinks sideways when the reply takes its place
+  .resp-label {
+    display: inline-block;
+    max-width: 20em;
+    overflow: hidden;
+    vertical-align: bottom;
+    white-space: pre;
+    transition: max-width 0.6s ease-in-out, opacity 0.3s;
+  }
+
+  &.unlabeled .resp-label {
+    max-width: 0;
+    opacity: 0;
+  }
+
+  &.answered {
+    .transcript {
+      padding: 0.5em 0.8em;
+    }
+
+    .fold {
+      max-height: 0;
+      margin: 0;
+      opacity: 0;
+    }
+
+    .last {
+      margin-top: 0;
+    }
+
+    .llm-label {
+      max-height: 2em;
+      margin-bottom: 0.2em;
+      opacity: 1;
+      transition-delay: 0.5s, 0.3s, 0.3s;
+    }
+
+    .tok.read {
+      background-color: transparent;
+    }
+  }
+
+  &.plain .gen {
+    font-family: $font-family-sans-serif;
+    font-size: 1.05em;
+  }
+
+  .tok {
+    transition: background-color 0.2s;
+  }
+
+  .tok.read {
+    background-color: rgba($ut-burnt-orange, 0.3);
+  }
+
+  .tok.hidden {
+    display: none;
+  }
+
+  .tok.new {
+    color: $ut-burnt-orange;
+    font-weight: 700;
+  }
+}
+
+// Bulleted commentary beside a figure or demo
+.reveal .commentary {
+  padding-left: 1em;
+  font-size: 0.7em;
+
+  ul {
+    margin: 0;
+  }
+
+  li + li {
+    margin-top: 0.5em;
+  }
+}
