@@ -151,7 +151,8 @@ $presentation-h3-font-size: 1.1em;
 // Vertical box-flow diagram: `::::: flow` wrapping `:::: flow-step` boxes.
 // Each box can be split into `::: flow-head` (left) and `::: flow-body`
 // (right); a box without them is a plain single block. Arrows between boxes
-// are drawn in CSS; add `.current` to highlight a step.
+// are drawn in CSS (each belongs to the box below it, so it appears with that
+// box when boxes are fragments); add `.current` to highlight a step.
 $flow-gap: 1.3em;
 $flow-border: 3px;
 
