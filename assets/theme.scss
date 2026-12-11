@@ -795,20 +795,32 @@ $flow-border: 3px;
   text-align: left;
 }
 
-// Web chat demo, one column that changes in place. assets/web-chat.html sets
-// `.seeing` (hidden parts collapse, a dashed line and the transcript the model
-// sees appear under the user message), then once the reply is written
-// `.unlabeled` (the "Your response:" label shrinks away), `.answered` (the rest of the
-// transcript folds away, the box becomes the response bubble and the line
-// goes) and `.plain` (the reply switches to the normal font). It also splits
-// the transcript's `.ctx` text into words, highlights them as "read", and
-// writes the `.gen` reply word by word.
+// Web chat demo, one column that changes in place, driven by
+// assets/web-chat.html. `.seeing` on the demo collapses the hidden parts;
+// `.appear` messages show once the deck reaches their `data-from` step. Each
+// `.round` holds a dashed line and the transcript the model sees; the script
+// steps it through `.seeing` (shown), `.unlabeled` (the "Your response:" label
+// shrinks away), `.answered` (the rest of the transcript folds away, the box
+// becomes the response bubble and the line goes) and `.plain` (the reply
+// switches to the normal font). It also splits the transcript's `.ctx` text
+// into words, highlights them as "read", and writes the `.gen` reply word by
+// word. When the chat outgrows the column it scrolls up like a chat window.
 .reveal .chat-demo {
-  display: flex;
-  flex-direction: column;
+  position: relative;
+  height: 510px;
   margin-top: 0.4em;
+  overflow: hidden;
   font-size: 0.6em;
   line-height: 1.4;
+
+  &.scrolled {
+    mask-image: linear-gradient(transparent, #000 2.5em);
+  }
+
+  .chat-scroll {
+    display: flex;
+    flex-direction: column;
+  }
 
   p {
     margin: 0;
@@ -855,10 +867,10 @@ $flow-border: 3px;
 
   // Collapsing pieces: fade first, then close up the space
   .hideable,
+  .appear,
   .sep,
   .model,
   .transcript,
-  .fold,
   .llm-label {
     overflow: hidden;
     transition: opacity 0.4s, max-height 0.5s 0.3s, margin 0.5s 0.3s, padding 0.5s 0.3s, border-width 0.5s 0.3s;
@@ -877,6 +889,23 @@ $flow-border: 3px;
     opacity: 0;
   }
 
+  .appear {
+    max-height: 0;
+    margin-bottom: 0;
+    padding-top: 0;
+    padding-bottom: 0;
+    opacity: 0;
+    transition: max-height 0.5s, margin 0.5s, padding 0.5s, opacity 0.4s 0.3s;
+  }
+
+  .appear.on {
+    max-height: 8em;
+    margin-bottom: 0.6em;
+    padding-top: 0.5em;
+    padding-bottom: 0.5em;
+    opacity: 1;
+  }
+
   .sep {
     max-height: 0;
     margin: 0;
@@ -884,82 +913,41 @@ $flow-border: 3px;
     opacity: 0;
   }
 
-  &.seeing .sep {
-    max-height: 1em;
-    margin: 0.3em 0 0.9em;
-    opacity: 1;
-  }
-
-  &.answered .sep {
-    max-height: 0;
-    margin: 0;
-    opacity: 0;
-  }
-
   .model {
     max-height: 0;
+    margin-bottom: 0;
     border: 2px solid $ut-charcoal;
     opacity: 0;
-    transition: opacity 0.4s 0.5s, max-height 0.6s 0.3s, border-color 0.5s, box-shadow 0.5s;
+    transition: opacity 0.4s 0.5s, max-height 0.6s 0.3s, margin 0.6s 0.3s, border-color 0.5s, box-shadow 0.5s;
   }
 
-  &.seeing .model {
-    max-height: 16em;
-    opacity: 1;
-  }
-
-  &.answered .model {
-    border-color: transparent;
-    border-left: 0.3em solid $ut-burnt-orange;
-    box-shadow: 0 0 0 2px rgba($ut-charcoal, 0.15);
-  }
-
-  .transcript {
-    padding: 0.7em 0.9em;
-    font-family: "DejaVu Sans Mono", Menlo, Consolas, monospace;
-    font-size: 0.95em;
-
-    .view-label,
-    .who {
-      font-family: $font-family-sans-serif;
+  .round.seeing {
+    .sep {
+      max-height: 1em;
+      margin: 0.3em 0 0.9em;
+      opacity: 1;
     }
 
-    .view-label {
-      font-size: 0.84em;
-    }
-
-    p + p {
-      margin-top: 0.8em;
+    .model {
+      max-height: 30em;
+      margin-bottom: 0.6em;
+      opacity: 1;
     }
   }
 
-  .fold {
-    max-height: 8em;
-    transition: opacity 0.25s, max-height 0.45s ease-in-out, margin 0.45s ease-in-out;
-  }
+  .round.answered {
+    .sep {
+      max-height: 0;
+      margin: 0;
+      opacity: 0;
+    }
 
-  .llm-label {
-    max-height: 0;
-    margin: 0;
-    opacity: 0;
-  }
+    .model {
+      border-color: transparent;
+      border-left: 0.3em solid $ut-burnt-orange;
+      box-shadow: 0 0 0 2px rgba($ut-charcoal, 0.15);
+    }
 
-  // Shrinks sideways when the reply takes its place
-  .resp-label {
-    display: inline-block;
-    max-width: 20em;
-    overflow: hidden;
-    vertical-align: bottom;
-    white-space: pre;
-    transition: max-width 0.6s ease-in-out, opacity 0.3s;
-  }
-
-  &.unlabeled .resp-label {
-    max-width: 0;
-    opacity: 0;
-  }
-
-  &.answered {
     .transcript {
       padding: 0.5em 0.8em;
     }
@@ -986,7 +974,71 @@ $flow-border: 3px;
     }
   }
 
-  &.plain .gen {
+  .transcript {
+    padding: 0.7em 0.9em;
+    font-family: "DejaVu Sans Mono", Menlo, Consolas, monospace;
+    font-size: 0.95em;
+
+    .view-label,
+    .who {
+      font-family: $font-family-sans-serif;
+    }
+
+    .view-label {
+      font-size: 0.84em;
+    }
+
+    p + p,
+    .prior + p {
+      margin-top: 0.8em;
+    }
+  }
+
+  .fold {
+    overflow: hidden;
+    max-height: 8em;
+    transition: opacity 0.25s, max-height 0.45s ease-in-out, margin 0.45s ease-in-out;
+  }
+
+  .llm-label {
+    max-height: 0;
+    margin: 0;
+    opacity: 0;
+  }
+
+  // Shrinks sideways when the reply takes its place
+  .resp-label {
+    display: inline-block;
+    max-width: 20em;
+    overflow: hidden;
+    vertical-align: bottom;
+    white-space: pre;
+    transition: max-width 0.6s ease-in-out, opacity 0.3s;
+  }
+
+  // Earlier turns inside a later transcript, highlighted (with an arrow to
+  // the bullet's `.recall-target`) while the round shows `.recall`
+  .prior {
+    margin: 0.8em -0.3em 0;
+    padding: 0.15em 0.3em;
+    transition: background-color 0.4s;
+  }
+
+  .round.recall .prior {
+    background-color: rgba($ut-blue, 0.16);
+  }
+
+  .round.answered .prior {
+    margin: 0;
+    padding: 0;
+  }
+
+  .round.unlabeled .resp-label {
+    max-width: 0;
+    opacity: 0;
+  }
+
+  .round.plain .gen {
     font-family: $font-family-sans-serif;
     font-size: 1.05em;
   }
@@ -1020,5 +1072,51 @@ $flow-border: 3px;
 
   li + li {
     margin-top: 0.5em;
+  }
+
+  .recall-target {
+    transition: color 0.4s;
+  }
+
+  .recall-target.on {
+    color: $ut-blue;
+  }
+
+  // Shown by a script once an animation finishes (see assets/web-chat.html)
+  .after-round {
+    opacity: 0;
+    transition: opacity 0.5s;
+  }
+
+  .after-round.on {
+    opacity: 1;
+  }
+}
+
+// Arrow from a transcript's earlier turns to the word it explains, drawn by
+// assets/web-chat.html over the whole slide
+.reveal .recall-arrow {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.3s;
+
+  &.on {
+    opacity: 1;
+  }
+
+  path {
+    fill: none;
+    stroke: $ut-blue;
+    stroke-width: 3;
+  }
+
+  marker path {
+    fill: $ut-blue;
+    stroke: none;
   }
 }

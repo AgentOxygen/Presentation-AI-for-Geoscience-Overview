@@ -336,28 +336,60 @@ Probabilities are illustrative.
 ::: {.column width="56%"}
 ```{=html}
 <div class="chat-demo">
+<div class="chat-scroll">
   <div class="msg system hideable"><div class="who">System prompt · set by the provider, usually hidden</div><p>You are a helpful assistant. Answer clearly and briefly, and say so when you are unsure.</p></div>
   <div class="msg user"><div class="who">User</div><p>What is an igneous rock?</p></div>
   <div class="msg post hideable"><div class="who">Added behind the scenes · simplified</div><p>Your response:</p></div>
-  <div class="sep"></div>
-  <div class="model">
-    <div class="transcript">
-      <div class="view-label fold">What the model sees</div>
-      <div class="who llm-label">LLM</div>
-      <p class="ctx fold"><b>System:</b> You are a helpful assistant. Answer clearly and briefly, and say so when you are unsure.</p>
-      <p class="ctx fold"><b>User:</b> What is an igneous rock?</p>
-      <p class="last"><span class="ctx resp-label"><b>Your response: </b></span><span class="ctx gen">An igneous rock forms when molten rock, called magma or lava, cools and hardens.</span></p>
+  <div class="round" data-see="1" data-gen="2">
+    <div class="sep"></div>
+    <div class="model">
+      <div class="transcript">
+        <div class="view-label fold">What the model sees</div>
+        <div class="who llm-label">LLM</div>
+        <p class="ctx fold"><b>System:</b> You are a helpful assistant. Answer clearly and briefly, and say so when you are unsure.</p>
+        <p class="ctx fold"><b>User:</b> What is an igneous rock?</p>
+        <p class="last"><span class="ctx resp-label"><b>Your response: </b></span><span class="ctx gen">An igneous rock forms when molten rock, called magma or lava, cools and hardens.</span></p>
+      </div>
     </div>
   </div>
+  <div class="msg user appear" data-from="3"><div class="who">User</div><p>Is there one in Texas I could visit?</p></div>
+  <div class="round" data-see="4" data-gen="5">
+    <div class="sep"></div>
+    <div class="model">
+      <div class="transcript">
+        <div class="view-label fold">What the model sees</div>
+        <div class="who llm-label">LLM</div>
+        <p class="ctx fold"><b>System:</b> You are a helpful assistant. Answer clearly and briefly, and say so when you are unsure.</p>
+        <div class="prior">
+          <p class="ctx fold"><b>User:</b> What is an igneous rock?</p>
+          <p class="ctx fold"><b>Your response:</b> An igneous rock forms when molten rock, called magma or lava, cools and hardens.</p>
+        </div>
+        <p class="ctx fold"><b>User:</b> Is there one in Texas I could visit?</p>
+        <p class="last"><span class="ctx resp-label"><b>Your response: </b></span><span class="ctx gen">Yes. Enchanted Rock, north of Fredericksburg, is a large dome of pink granite.</span></p>
+      </div>
+    </div>
+  </div>
+</div>
   <span class="fragment step" data-fragment-index="1"></span>
   <span class="fragment step" data-fragment-index="2"></span>
+  <span class="fragment step" data-fragment-index="3"></span>
+  <span class="fragment step" data-fragment-index="4"></span>
+  <span class="fragment step" data-fragment-index="5"></span>
+  <span class="fragment step" data-fragment-index="6"></span>
 </div>
 ```
 :::
 
 ::: {.column width="44%"}
 ::: commentary
-- Chat models are trained to play the assistant's role in this transcript.
+```{=html}
+<ul>
+  <li class="fragment" data-fragment-index="1">Chat models are trained to play the assistant’s role in this transcript.</li>
+  <li class="fragment" data-fragment-index="4">Each turn, the model re-reads the <strong>whole conversation</strong>, including its own earlier answers. That’s how it knows “one” means an igneous rock. This is called <strong class="recall-target">context</strong>.</li>
+  <li class="after-round" data-round="2">Follow-up prompts build the <strong>context</strong>, steering the model toward more specific answers.</li>
+  <li class="fragment" data-fragment-index="6">Be specific and include details. More relevant context makes the answer you want more likely.</li>
+</ul>
+```
 :::
 :::
 ::::
@@ -366,4 +398,8 @@ Probabilities are illustrative.
 - Click 1: the hidden parts fade away and, below the line, the conversation appears as one plain transcript, which is what the model actually receives. The system prompt and the "Your response:" marker are added by the provider; real systems use special marker tokens rather than this exact text.
 - Click 2: the model reads the whole transcript, then writes its reply one word at a time, each new word joining what it reads next. It stops when it predicts an "end of turn" marker.
 - When the reply is finished, the transcript turns into the chat window's response bubble: only the reply is shown to you.
+- Click 3: a follow-up, "Is there one in Texas I could visit?" On its own, "one" means nothing. Ask the room what it means.
+- Click 4: the new transcript includes everything so far, the model's first answer too, so it is longer than before. The earlier question and answer are highlighted in blue, with an arrow to "context"; both clear when the model starts reading.
+- Click 5: the model re-reads all of it (the highlight takes visibly longer), answers, and the transcript becomes the second response bubble. Enchanted Rock is a pink granite dome in the Llano Uplift, about 17 miles north of Fredericksburg. The "follow-up prompts" bullet appears by itself once the second reply is done.
+- Click 6: the practical takeaway, be specific.
 :::
