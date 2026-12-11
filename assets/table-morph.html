@@ -1,7 +1,8 @@
 <!-- AI table slide: `svg.morph` opens looking like the previous slide's last
      state. Arriving from that slide (moving forward) adds `.formed`, which
      plays the CSS transitions in theme.scss; arriving any other way shows the
-     table at once. -->
+     table at once. A revealed example (`.fragment`) gets `.play`, which runs
+     its picture's animation once; otherwise the picture shows its end state. -->
 <script>
 document.addEventListener("DOMContentLoaded", () => {
   document.querySelectorAll("svg.morph").forEach((svg) => {
@@ -17,10 +18,22 @@ document.addEventListener("DOMContentLoaded", () => {
       }));
     }
 
+    const unplay = () => svg.querySelectorAll(".play").forEach((f) => f.classList.remove("play"));
+
     Reveal.on("slidechanged", (e) => {
-      if (e.currentSlide === slide) show(e.previousSlide === slide.previousElementSibling);
+      if (e.currentSlide !== slide) return;
+      unplay();
+      show(e.previousSlide === slide.previousElementSibling);
     });
-    Reveal.on("ready", (e) => { if (e.currentSlide === slide) show(false); });
+    Reveal.on("fragmentshown", (e) => {
+      e.fragments.forEach((f) => { if (svg.contains(f)) f.classList.add("play"); });
+    });
+    Reveal.on("fragmenthidden", (e) => {
+      e.fragments.forEach((f) => f.classList.remove("play"));
+    });
+    const here = () => Reveal.getCurrentSlide() === slide;
+    Reveal.on("ready", () => { if (here()) show(false); });
+    if (Reveal.isReady() && here()) show(false);
   });
 });
 </script>

@@ -451,12 +451,12 @@ $flow-border: 3px;
 
 // AI table slide (svg.onion.morph): starts as the AI Hierarchy slide's last
 // state; `.formed` (set by assets/table-morph.html) plays three phases:
-// 1. rings fade, labels move into term cells, stripes slide left
-// 2. rows slide left and down to make room for the column heads
-// 3. the common examples move into their own column and the geoscience
-//    column forms on the right
+// 1. rings, definitions and citation fade; labels move into term cells and
+//    the stripes slide left with them
+// 2. rows slide left and spread out, growing taller, while each definition
+//    box shrinks to hold its common examples
+// 3. the wide geoscience column forms on the right
 .reveal svg.onion.morph {
-  $p1: 0s;
   $p2: 0.9s;
   $p3: 1.7s;
   $ease: cubic-bezier(0.45, 0, 0.25, 1);
@@ -471,6 +471,7 @@ $flow-border: 3px;
 
   .term,
   .col,
+  .common,
   .heads text {
     opacity: 0;
   }
@@ -500,20 +501,29 @@ $flow-border: 3px;
     font-size: 16px;
   }
 
+  // Space for each example's picture
+  .visual {
+    fill: none;
+    stroke: $ut-warm-gray;
+    stroke-width: 1.5;
+    stroke-dasharray: 6 5;
+  }
+
   &.formed {
-    .fade {
+    .fade,
+    .q {
       opacity: 0;
-      transition: opacity 0.5s $p1;
+      transition: opacity 0.5s;
     }
 
     .lab {
       transform: translate(355.4px, var(--y1)) scale(0.82);
-      transition: transform 0.8s $ease $p1;
+      transition: transform 0.8s $ease;
     }
 
     .lab text {
       fill: $ut-charcoal;
-      transition: fill 0.5s $p1;
+      transition: fill 0.5s;
     }
 
     .term {
@@ -521,14 +531,47 @@ $flow-border: 3px;
       transition: opacity 0.4s 0.3s;
     }
 
-    .stripe {
-      transform: translateX(-200px);
-      transition: transform 0.6s $ease 0.2s;
+    .row {
+      transform: translate(-478px, calc(28px + var(--i) * 15px));
+      transition: transform 0.7s $ease $p2;
     }
 
-    .row {
-      transform: translate(-478px, 36px);
+    // Table cells only, not the rectangles inside the pictures
+    .row > rect,
+    .row > .col > rect:not(.visual) {
+      height: 117px;
+      transition: height 0.7s $ease $p2, width 0.7s $ease $p2, opacity 0.4s 0.3s;
+    }
+
+    .row rect.def {
+      width: 200px;
+    }
+
+    .row rect.stripe {
+      transform: translateX(-200px);
+      transition: transform 0.6s $ease 0.2s, height 0.7s $ease $p2;
+    }
+
+    .labwrap {
+      transform: translateY(12.5px);
       transition: transform 0.7s $ease $p2;
+    }
+
+    > .row > .ex:not(.common) {
+      opacity: 0;
+      transition: opacity 0.3s $p2;
+    }
+
+    .common {
+      opacity: 1;
+      transition: opacity 0.4s $p2 + 0.4s;
+    }
+
+    .col {
+      opacity: 1;
+      transform: none;
+      transition: opacity 0.5s calc(#{$p3} + var(--i) * 0.08s),
+        transform 0.5s $ease calc(#{$p3} + var(--i) * 0.08s);
     }
 
     .heads .first {
@@ -536,31 +579,318 @@ $flow-border: 3px;
       transition: opacity 0.4s $p2 + 0.4s;
     }
 
-    .q {
-      transform: translateY(12px);
-      transition: transform 0.5s $ease $p3;
-    }
-
-    > .row > .ex {
-      opacity: 0;
-      transform: translateX(40px);
-      transition: opacity 0.3s $p3, transform 0.5s $ease $p3;
-    }
-
-    .col {
-      opacity: 1;
-      transform: none;
-      transition: opacity 0.5s calc(#{$p3} + 0.2s + var(--i) * 0.08s),
-        transform 0.5s $ease calc(#{$p3} + 0.2s + var(--i) * 0.08s);
-    }
-
-    .geo-cell {
-      transition-delay: calc(#{$p3} + 0.5s + var(--i) * 0.08s);
-    }
-
     .heads text {
       opacity: 1;
-      transition: opacity 0.4s $p3 + 0.3s;
+      transition: opacity 0.4s $p3 + 0.2s;
+    }
+  }
+
+  // Geoscience pictures. Each plays once when its example is revealed
+  // (`.play`, set by assets/table-morph.html); otherwise it shows its end state.
+  .geo-anim {
+    // Centered labels (the callout rule would otherwise left-align them)
+    text[text-anchor="middle"] {
+      text-anchor: middle;
+    }
+
+    .cap {
+      font-size: 11px;
+      font-weight: 600;
+      fill: lighten($ut-charcoal, 10%);
+    }
+
+    .frame-map {
+      fill: none;
+      stroke: $ut-charcoal;
+      stroke-width: 1;
+    }
+  }
+
+  // AI: a genetic algorithm evolves guesses of rock layers (columns) until
+  // the best guess's seismic trace matches the data
+  $ga-t: 1.2s;
+
+  .ga {
+    .edge {
+      fill: none;
+      stroke: rgba($ut-charcoal, 0.5);
+      stroke-width: 0.8;
+    }
+
+    .best .edge {
+      stroke: $ut-burnt-orange;
+      stroke-width: 2.2;
+    }
+
+    .obs,
+    .syn,
+    .link-arrow {
+      fill: none;
+      stroke-linejoin: round;
+    }
+
+    // Thick data, thin guess, so the two traces stay distinct where they overlap
+    .obs {
+      stroke: $ut-charcoal;
+      stroke-width: 3;
+    }
+
+    .syn {
+      stroke: $ut-burnt-orange;
+      stroke-width: 1.2;
+    }
+
+    .link-arrow {
+      stroke: $ut-charcoal;
+      stroke-width: 1.5;
+    }
+
+    .syn-cap {
+      fill: $ut-burnt-orange;
+    }
+
+    .gen {
+      text-anchor: middle;
+    }
+
+    .frame {
+      opacity: 0;
+    }
+
+    .frame:last-of-type {
+      opacity: 1;
+    }
+  }
+
+  .play .ga {
+    .frame {
+      animation: ga-frame $ga-t linear calc(var(--k) * #{$ga-t}) both;
+    }
+
+    .frame:last-of-type {
+      animation: ga-last 0.15s calc(3 * #{$ga-t}) both;
+    }
+
+    .frame:not(:last-of-type) .cull {
+      animation: ga-cull $ga-t calc(var(--k) * #{$ga-t}) both;
+    }
+  }
+
+  // ML: kriging downscales the map in passes (27, 9, 3, then 1 km), each a
+  // left-to-right sweep; the dots are the 27 km cells' values it starts from
+  $krig-t: 1.4s;
+
+  .krig {
+    .coast {
+      fill: none;
+      stroke: rgba($ut-charcoal, 0.6);
+      stroke-width: 0.8;
+    }
+
+    .pt {
+      opacity: 0;
+      fill: $ut-charcoal;
+      stroke: #ffffff;
+      stroke-width: 0.8;
+      transform-box: fill-box;
+      transform-origin: center;
+    }
+
+    .cap.mid {
+      font-size: 13px;
+      font-weight: 700;
+      fill: $ut-charcoal;
+    }
+
+    .step {
+      font-size: 14px;
+      font-weight: 700;
+      fill: rgba($ut-charcoal, 0.3);
+    }
+
+    .step:last-of-type {
+      fill: $ut-burnt-orange;
+    }
+
+    // The edge of each pass as it sweeps across
+    .sweep {
+      opacity: 0;
+      stroke: $ut-charcoal;
+      stroke-width: 2.5;
+    }
+  }
+
+  .play .krig {
+    .pt {
+      animation: krig-pop 0.35s calc(0.2s + var(--d) * 0.015s) both, fade-out 0.3s 1.2s forwards;
+    }
+
+    // Pass p sweeps in from 1.2s + (p - 1) * $krig-t
+    .pass:not(:first-child) {
+      animation: krig-sweep 1.2s ease-in-out calc(1.2s + (var(--p) - 1) * #{$krig-t}) both;
+    }
+
+    .sweep {
+      animation: krig-line 1.2s ease-in-out calc(1.2s + (var(--p) - 1) * #{$krig-t});
+    }
+
+    .step {
+      animation: krig-on 0.2s calc(max(0s, 1.2s + (var(--p) - 1) * #{$krig-t})) both;
+    }
+
+    .step:not(:last-of-type) {
+      animation: krig-on 0.2s calc(max(0s, 1.2s + (var(--p) - 1) * #{$krig-t})) both,
+        krig-off 0.2s calc(1.2s + var(--p) * #{$krig-t}) forwards;
+    }
+  }
+
+  // DL: the network finds each grain (dots), Segment Anything outlines it,
+  // and the outlines become a grain-size histogram
+  .grains {
+    .outline {
+      fill: var(--c);
+      fill-opacity: 0.35;
+      stroke: var(--c);
+      stroke-width: 1.4;
+      stroke-dasharray: 1;
+      stroke-linejoin: round;
+    }
+
+    .seed,
+    .scan {
+      opacity: 0;
+    }
+
+    .seed {
+      fill: #ffffff;
+      stroke: $ut-charcoal;
+      stroke-width: 0.8;
+    }
+
+    .scan {
+      fill: rgba(#ffffff, 0.25);
+      stroke: $ut-burnt-orange;
+      stroke-width: 1.5;
+    }
+
+    .bar {
+      fill: $ut-slate;
+      transform-box: fill-box;
+      transform-origin: bottom;
+    }
+
+    .axis {
+      stroke: $ut-charcoal;
+      stroke-width: 1;
+    }
+  }
+
+  .play .grains {
+    .scan {
+      animation: seg-scan 1.4s linear 0.2s both, fade-out 0.3s 1.6s forwards;
+    }
+
+    .seed {
+      animation: fade-in 0.2s calc(0.2s + var(--x) * 1.4s) both, fade-out 0.3s 4.2s forwards;
+    }
+
+    .outline {
+      animation: seg-draw 0.45s calc(1.8s + var(--g) * 0.09s) both;
+    }
+
+    .bar {
+      animation: grow-up 0.4s calc(4.1s + var(--b) * 0.08s) both;
+    }
+  }
+
+  // LLM: sources (video, reports, papers, maps) feed the model, which sorts
+  // them into topics; topics and bar lengths are illustrative
+  .llm {
+    .ico {
+      fill: rgba($ut-warm-gray, 0.6);
+      stroke: $ut-charcoal;
+      stroke-width: 1.5;
+      stroke-linejoin: round;
+    }
+
+    .ico-mark {
+      fill: $ut-charcoal;
+    }
+
+    .ico-line {
+      fill: none;
+      stroke: $ut-charcoal;
+      stroke-width: 1.2;
+    }
+
+    .tok {
+      opacity: 0;
+      fill: $ut-burnt-orange;
+    }
+
+    .brain {
+      transform-box: fill-box;
+      transform-origin: center;
+
+      rect {
+        fill: $ut-charcoal;
+      }
+
+      text {
+        font-size: 18px;
+        font-weight: 700;
+        fill: #ffffff;
+      }
+
+      .sub {
+        font-size: 11px;
+        font-weight: 600;
+      }
+    }
+
+    .link-arrow {
+      fill: none;
+      stroke: $ut-charcoal;
+      stroke-width: 1.5;
+      stroke-linejoin: round;
+    }
+
+    .label {
+      font-size: 12px;
+      font-weight: 600;
+      fill: $ut-charcoal;
+    }
+
+    .tbar {
+      fill: $ut-burnt-orange;
+      transform-box: fill-box;
+      transform-origin: left;
+    }
+  }
+
+  .play .llm {
+    .src {
+      animation: fade-in 0.3s calc(0.1s + var(--i) * 0.12s) both;
+    }
+
+    .tok {
+      animation: llm-feed 0.6s ease-in calc(0.8s + var(--i) * 0.15s);
+    }
+
+    .brain {
+      animation: llm-pulse 0.4s 1.55s;
+    }
+
+    .link-arrow {
+      animation: fade-in 0.3s 1.9s both;
+    }
+
+    .label {
+      animation: llm-out 0.4s ease-out calc(2s + var(--j) * 0.15s) both;
+    }
+
+    .tbar {
+      animation: grow-right 0.5s ease-out calc(2.1s + var(--j) * 0.15s) both;
     }
   }
 
@@ -573,8 +903,88 @@ $flow-border: 3px;
   @media (prefers-reduced-motion: reduce) {
     * {
       transition: none !important;
+      animation: none !important;
     }
   }
+}
+
+@keyframes ga-frame {
+  0% { opacity: 0; }
+  6%, 94% { opacity: 1; }
+  100% { opacity: 0; }
+}
+
+@keyframes ga-last {
+  from { opacity: 0; }
+}
+
+@keyframes ga-cull {
+  0%, 55% { opacity: 1; }
+  80%, 100% { opacity: 0.2; }
+}
+
+@keyframes krig-pop {
+  0% { transform: scale(0); }
+  70% { transform: scale(1.5); }
+}
+
+@keyframes krig-line {
+  from { opacity: 1; transform: translateX(0); }
+  to { opacity: 1; transform: translateX(380px); }
+}
+
+@keyframes krig-on {
+  from { fill: rgba($ut-charcoal, 0.3); }
+  to { fill: $ut-burnt-orange; }
+}
+
+@keyframes krig-off {
+  to { fill: rgba($ut-charcoal, 0.3); }
+}
+
+@keyframes krig-sweep {
+  from { clip-path: inset(0 100% 0 0); }
+  to { clip-path: inset(0 0 0 0); }
+}
+
+@keyframes seg-scan {
+  from { opacity: 1; transform: translateX(0); }
+  to { opacity: 1; transform: translateX(290px); }
+}
+
+@keyframes seg-draw {
+  0% { stroke-dashoffset: 1; fill-opacity: 0; }
+  70% { stroke-dashoffset: 0; fill-opacity: 0; }
+}
+
+@keyframes llm-feed {
+  from { opacity: 1; transform: translate(0, 0); }
+  to { opacity: 1; transform: translate(var(--dx), var(--dy)) scale(0.4); }
+}
+
+@keyframes llm-pulse {
+  50% { transform: scale(1.08); }
+}
+
+@keyframes llm-out {
+  from { opacity: 0; transform: translateX(-16px); }
+}
+
+@keyframes grow-right {
+  from { transform: scaleX(0); }
+}
+
+@keyframes grow-up {
+  from { transform: scaleY(0); }
+}
+
+@keyframes fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes fade-out {
+  to { opacity: 0; }
 }
 
 // Timeline (inline SVG): dots on an axis, labels alternating above and below.
