@@ -83,9 +83,9 @@ Notes (empty)
 ## Goals
 
 ::: goals
-1. Provide an Overview of the AI Landscape
-2. Briefly Explain how Large-Language Models work
-3. Highlight UT AI Resources and Guidance
+1. Provide an overview of the AI landscape
+2. Explain how large language models (LLMs) work and are used
+3. Cover AI accountability, UT resources and data guidelines
 :::
 
 ## AI Hierarchy and Acronyms
@@ -278,7 +278,7 @@ Notes (empty)
 
 ```{=html}
 <!-- Timeline: events evenly spaced (not to scale), labels alternate above and below.
-     Each dot's color matches its ring on the previous slide (ring-1 AI ... ring-4 LLM).
+     Each dot's color matches its ring on the AI Hierarchy slide (ring-1 AI ... ring-4 LLM).
      Paper events end with a linked citation line (class="cite").
      Edit years and lines freely; keep each line under ~24 characters. -->
 <svg class="timeline" viewBox="0 0 1200 500" role="img"
@@ -420,193 +420,6 @@ Wu, K., et al. (2026). *Benchmark Radar: A living database and search engine for
 ::: source-note
 Probabilities are illustrative.
 :::
-
-::: notes
-:::
-
-## Using the Web Chat
-
-:::: columns
-::: {.column width="56%"}
-```{=html}
-<div class="chat-demo">
-<div class="chat-scroll">
-  <div class="msg system hideable"><div class="who">System prompt · set by the provider, usually hidden</div><p>You are a helpful assistant. Answer clearly and briefly, and say so when you are unsure.</p></div>
-  <div class="msg user"><div class="who">User</div><p>What is an igneous rock?</p></div>
-  <div class="msg post hideable"><div class="who">Added behind the scenes · simplified</div><p>Your response:</p></div>
-  <div class="round" data-see="1" data-gen="2">
-    <div class="sep"></div>
-    <div class="model">
-      <div class="transcript">
-        <div class="view-label fold">What the model sees</div>
-        <div class="who llm-label">LLM</div>
-        <p class="ctx fold"><b>System:</b> You are a helpful assistant. Answer clearly and briefly, and say so when you are unsure.</p>
-        <p class="ctx fold"><b>User:</b> What is an igneous rock?</p>
-        <p class="last"><span class="ctx resp-label"><b>Your response: </b></span><span class="ctx gen">An igneous rock forms when molten rock, called magma or lava, cools and hardens.</span></p>
-      </div>
-    </div>
-  </div>
-  <div class="msg user appear" data-from="3"><div class="who">User</div><p>Is there one in Texas I could visit?</p></div>
-  <div class="round" data-see="4" data-gen="5">
-    <div class="sep"></div>
-    <div class="model">
-      <div class="transcript">
-        <div class="view-label fold">What the model sees</div>
-        <div class="who llm-label">LLM</div>
-        <p class="ctx fold"><b>System:</b> You are a helpful assistant. Answer clearly and briefly, and say so when you are unsure.</p>
-        <div class="prior">
-          <p class="ctx fold"><b>User:</b> What is an igneous rock?</p>
-          <p class="ctx fold"><b>Your response:</b> An igneous rock forms when molten rock, called magma or lava, cools and hardens.</p>
-        </div>
-        <p class="ctx fold"><b>User:</b> Is there one in Texas I could visit?</p>
-        <p class="last"><span class="ctx resp-label"><b>Your response: </b></span><span class="ctx gen">Yes. Enchanted Rock, north of Fredericksburg, is a large dome of pink granite.</span></p>
-      </div>
-    </div>
-  </div>
-</div>
-  <span class="fragment step" data-fragment-index="1"></span>
-  <span class="fragment step" data-fragment-index="2"></span>
-  <span class="fragment step" data-fragment-index="3"></span>
-  <span class="fragment step" data-fragment-index="4"></span>
-  <span class="fragment step" data-fragment-index="5"></span>
-  <span class="fragment step" data-fragment-index="6"></span>
-</div>
-```
-:::
-
-::: {.column width="44%"}
-::: commentary
-```{=html}
-<ul>
-  <li class="fragment" data-fragment-index="1">Chat models are trained to play the assistant’s role in this transcript.</li>
-  <li class="fragment" data-fragment-index="4">Each turn, the model re-reads the <strong>whole conversation</strong>, including its own earlier answers. That’s how it knows “one” means an igneous rock. This is called <strong class="recall-target">context</strong>.</li>
-  <li class="after-round" data-round="2">Follow-up prompts build the <strong>context</strong>, steering the model toward more specific answers.</li>
-  <li class="fragment" data-fragment-index="6">Be specific and include details. More relevant context makes the answer you want more likely.</li>
-</ul>
-```
-:::
-:::
-::::
-
-::: notes
-:::
-
-## What is model reasoning?
-
-:::: columns
-::: {.column width="44%"}
-::: commentary
-```{=html}
-<ul>
-  <li class="fragment" data-fragment-index="1">Reasoning models first write out an internal dialogue before answering.</li>
-  <li class="after-round" data-round="1">Each reasoning step is also added to the <strong>context</strong>, so the answer can build on it.</li>
-  <li class="fragment" data-fragment-index="3">This helps with multi-step problems, but it is slower and costs more.</li>
-  <li class="fragment" data-fragment-index="4">Apps usually hide or summarize reasoning steps from users.</li>
-  <li class="fragment" data-fragment-index="5">Time spent reasoning is often measured as “effort” or “thinking” levels.</li>
-  <li class="fragment" data-fragment-index="6"><strong>Caveat:</strong> reasoning is powerful but not always accurate.</li>
-  <li class="after-round" data-round="2"><strong>Therefore, always review the output critically!</strong></li>
-</ul>
-```
-:::
-:::
-
-::: {.column width="56%"}
-```{=html}
-<div class="chat-demo reasoning">
-<div class="chat-scroll">
-  <div class="msg user"><div class="who">User</div><p>The Atlantic widens about 2.5 cm per year. How long does it take to widen 1 km?</p></div>
-  <div class="round" data-see="1" data-gen="2">
-    <div class="sep"></div>
-    <div class="model">
-      <div class="transcript">
-        <div class="view-label fold">What the model sees</div>
-        <div class="who llm-label">LLM · Thought for a few seconds</div>
-        <p class="ctx fold"><b>System:</b> You are a helpful assistant. Answer clearly and briefly, and say so when you are unsure.</p>
-        <p class="ctx fold"><b>User:</b> The Atlantic widens about 2.5 cm per year. How long does it take to widen 1 km?</p>
-        <p class="fold thinking"><span class="ctx"><b>Your reasoning:</b></span><span class="ctx gen" data-ms="200"> The rate is in centimeters but the distance is in kilometers, so convert first. 1 km = 1,000 m = 100,000 cm. Then 100,000 ÷ 2.5 = 40,000. So about 40,000 years.</span></p>
-        <p class="last pending-line"><span class="ctx resp-label"><b>Your response: </b></span><span class="ctx gen">About 40,000 years.</span></p>
-      </div>
-    </div>
-  </div>
-  <div class="msg user appear" data-from="6"><div class="who">User</div><p>And to widen 1 mile? Show your work.</p></div>
-  <div class="round" data-see="7" data-gen="8">
-    <div class="sep"></div>
-    <div class="model">
-      <div class="transcript">
-        <div class="view-label fold">What the model sees</div>
-        <div class="who llm-label">LLM · Thought for a few seconds</div>
-        <p class="ctx fold"><b>System:</b> You are a helpful assistant. Answer clearly and briefly, and say so when you are unsure.</p>
-        <p class="ctx fold"><b>User:</b> The Atlantic widens about 2.5 cm per year. How long does it take to widen 1 km?</p>
-        <p class="ctx fold"><b>Your response:</b> About 40,000 years.</p>
-        <p class="ctx fold"><b>User:</b> And to widen 1 mile? Show your work.</p>
-        <p class="fold thinking"><span class="ctx"><b>Your reasoning:</b></span><span class="ctx gen" data-ms="200"> Same rate, 2.5 cm per year. They want the steps shown. 1 mile = 1,000 m = 100,000 cm. Then 100,000 ÷ 2.5 = 40,000.</span></p>
-        <p class="last pending-line"><span class="ctx resp-label"><b>Your response: </b></span><span class="ctx gen"><span class="flaw after-round" data-round="2">1 mile = 1,000 m</span> = 100,000 cm, and 100,000 ÷ 2.5 = 40,000. So it takes about 40,000 years.</span></p>
-      </div>
-    </div>
-  </div>
-  <div class="msg check after-round" data-round="2"><div class="who">Reasoning Error</div><p>1 mile is about 1,609 m.</p></div>
-</div>
-  <span class="fragment step" data-fragment-index="1"></span>
-  <span class="fragment step" data-fragment-index="2"></span>
-  <span class="fragment step" data-fragment-index="3"></span>
-  <span class="fragment step" data-fragment-index="4"></span>
-  <span class="fragment step" data-fragment-index="5"></span>
-  <span class="fragment step" data-fragment-index="6"></span>
-  <span class="fragment step" data-fragment-index="7"></span>
-  <span class="fragment step" data-fragment-index="8"></span>
-</div>
-```
-:::
-::::
-
-::: notes
-:::
-
-## What is Agentic AI?
-
-:::: columns
-::: {.column width="38%"}
-::: commentary
-```{=html}
-<ul>
-  <li class="fragment" data-fragment-index="1">An <strong>agent</strong> is an LLM setup to <strong>take actions</strong> on a computer, such as running commands and writing code.</li>
-  <li class="fragment" data-fragment-index="3">It works in a loop: <span class="fragment custom loop" data-fragment-index="4"><span class="fragment custom loop" data-fragment-index="8">reason</span></span>, <span class="fragment custom loop" data-fragment-index="5"><span class="fragment custom loop" data-fragment-index="9">act</span></span>, <span class="fragment custom loop" data-fragment-index="6"><span class="fragment custom loop" data-fragment-index="10">check the result</span></span>, and <span class="fragment custom loop" data-fragment-index="11">reason again</span>.</li>
-  <li class="fragment" data-fragment-index="12">It can find and fix its own mistakes, but you still decide what it may run and review what it did.</li>
-</ul>
-```
-:::
-:::
-
-::: {.column width="62%"}
-```{=html}
-<div class="agent-term">
-  <div class="task"><span class="who">Task</span> <span class="task-text">Plot earthquake magnitudes over time from quakes.csv.</span></div>
-  <div class="agent-scroll">
-  <div class="agent-step" data-step="1">
-    <div class="think seq fragment custom loop" data-fragment-index="4">I’ll write a short script that reads quakes.csv and plots magnitude over time, then run it.</div>
-    <div class="cmd seq fragment custom loop" data-fragment-index="5" data-text="python plot_quakes.py"></div>
-    <div class="out seq error fragment custom loop" data-fragment-index="6"><div>Traceback (most recent call last):</div><div>&nbsp;&nbsp;File "plot_quakes.py", line 5, in &lt;module&gt;</div><div>&nbsp;&nbsp;&nbsp;&nbsp;plt.plot(df["time"], df["magnitude"])</div><div>KeyError: 'magnitude'</div></div>
-  </div>
-  <div class="agent-step" data-step="2">
-    <div class="think seq fragment custom loop" data-fragment-index="8">There is no column called “magnitude”. I’ll check the file’s header.</div>
-    <div class="cmd seq fragment custom loop" data-fragment-index="9" data-text="head -1 quakes.csv"></div>
-    <div class="out seq fragment custom loop" data-fragment-index="10"><div>time,latitude,longitude,depth,mag</div></div>
-    <div class="think seq fragment custom loop" data-fragment-index="11">The column is named “mag”. I’ll fix line 5.</div>
-    <div class="edit seq"><div class="file">Edit plot_quakes.py</div><div class="del">-&nbsp;plt.plot(df["time"], df["magnitude"])</div><div class="add">+&nbsp;plt.plot(df["time"], df["mag"])</div></div>
-  </div>
-  <div class="agent-step" data-step="3">
-    <div class="cmd seq" data-text="python plot_quakes.py"></div>
-    <div class="out seq ok"><div>✓ Saved quakes.png (1,204 events)</div></div>
-    <div class="say seq">Done. quakes.png plots magnitude over time for 1,204 events. The first run failed because the column is named “mag”; I fixed the script and re-ran it.</div>
-  </div>
-  </div>
-  <span class="fragment step" data-fragment-index="2"></span>
-  <span class="fragment step" data-fragment-index="7"></span>
-  <span class="fragment step" data-fragment-index="13"></span>
-</div>
-```
-:::
-::::
 
 ::: notes
 :::
@@ -870,6 +683,193 @@ Probabilities are illustrative.
 - Reference: Llama Team, AI @ Meta (2024). The Llama 3 herd of models. arXiv:2407.21783. https://arxiv.org/abs/2407.21783
 :::
 
+## Using the Web Chat
+
+:::: columns
+::: {.column width="56%"}
+```{=html}
+<div class="chat-demo">
+<div class="chat-scroll">
+  <div class="msg system hideable"><div class="who">System prompt · set by the provider, usually hidden</div><p>You are a helpful assistant. Answer clearly and briefly, and say so when you are unsure.</p></div>
+  <div class="msg user"><div class="who">User</div><p>What is an igneous rock?</p></div>
+  <div class="msg post hideable"><div class="who">Added behind the scenes · simplified</div><p>Your response:</p></div>
+  <div class="round" data-see="1" data-gen="2">
+    <div class="sep"></div>
+    <div class="model">
+      <div class="transcript">
+        <div class="view-label fold">What the model sees</div>
+        <div class="who llm-label">LLM</div>
+        <p class="ctx fold"><b>System:</b> You are a helpful assistant. Answer clearly and briefly, and say so when you are unsure.</p>
+        <p class="ctx fold"><b>User:</b> What is an igneous rock?</p>
+        <p class="last"><span class="ctx resp-label"><b>Your response: </b></span><span class="ctx gen">An igneous rock forms when molten rock, called magma or lava, cools and hardens.</span></p>
+      </div>
+    </div>
+  </div>
+  <div class="msg user appear" data-from="3"><div class="who">User</div><p>Is there one in Texas I could visit?</p></div>
+  <div class="round" data-see="4" data-gen="5">
+    <div class="sep"></div>
+    <div class="model">
+      <div class="transcript">
+        <div class="view-label fold">What the model sees</div>
+        <div class="who llm-label">LLM</div>
+        <p class="ctx fold"><b>System:</b> You are a helpful assistant. Answer clearly and briefly, and say so when you are unsure.</p>
+        <div class="prior">
+          <p class="ctx fold"><b>User:</b> What is an igneous rock?</p>
+          <p class="ctx fold"><b>Your response:</b> An igneous rock forms when molten rock, called magma or lava, cools and hardens.</p>
+        </div>
+        <p class="ctx fold"><b>User:</b> Is there one in Texas I could visit?</p>
+        <p class="last"><span class="ctx resp-label"><b>Your response: </b></span><span class="ctx gen">Yes. Enchanted Rock, north of Fredericksburg, is a large dome of pink granite.</span></p>
+      </div>
+    </div>
+  </div>
+</div>
+  <span class="fragment step" data-fragment-index="1"></span>
+  <span class="fragment step" data-fragment-index="2"></span>
+  <span class="fragment step" data-fragment-index="3"></span>
+  <span class="fragment step" data-fragment-index="4"></span>
+  <span class="fragment step" data-fragment-index="5"></span>
+  <span class="fragment step" data-fragment-index="6"></span>
+</div>
+```
+:::
+
+::: {.column width="44%"}
+::: commentary
+```{=html}
+<ul>
+  <li class="fragment" data-fragment-index="1">Chat models are trained to play the assistant’s role in this transcript.</li>
+  <li class="fragment" data-fragment-index="4">Each turn, the model re-reads the <strong>whole conversation</strong>, including its own earlier answers. That’s how it knows “one” means an igneous rock. This is called <strong class="recall-target">context</strong>.</li>
+  <li class="after-round" data-round="2">Follow-up prompts build the <strong>context</strong>, steering the model toward more specific answers.</li>
+  <li class="fragment" data-fragment-index="6">Be specific and include details. More relevant context makes the answer you want more likely.</li>
+</ul>
+```
+:::
+:::
+::::
+
+::: notes
+:::
+
+## What is model reasoning?
+
+:::: columns
+::: {.column width="44%"}
+::: commentary
+```{=html}
+<ul>
+  <li class="fragment" data-fragment-index="1">Reasoning models first write out an internal dialogue before answering.</li>
+  <li class="after-round" data-round="1">Each reasoning step is also added to the <strong>context</strong>, so the answer can build on it.</li>
+  <li class="fragment" data-fragment-index="3">This helps with multi-step problems, but it is slower and costs more.</li>
+  <li class="fragment" data-fragment-index="4">Apps usually hide or summarize reasoning steps from users.</li>
+  <li class="fragment" data-fragment-index="5">Time spent reasoning is often measured as “effort” or “thinking” levels.</li>
+  <li class="fragment" data-fragment-index="6"><strong>Caveat:</strong> reasoning is powerful but not always accurate.</li>
+  <li class="after-round" data-round="2"><strong>Therefore, always review the output critically!</strong></li>
+</ul>
+```
+:::
+:::
+
+::: {.column width="56%"}
+```{=html}
+<div class="chat-demo reasoning">
+<div class="chat-scroll">
+  <div class="msg user"><div class="who">User</div><p>The Atlantic widens about 2.5 cm per year. How long does it take to widen 1 km?</p></div>
+  <div class="round" data-see="1" data-gen="2">
+    <div class="sep"></div>
+    <div class="model">
+      <div class="transcript">
+        <div class="view-label fold">What the model sees</div>
+        <div class="who llm-label">LLM · Thought for a few seconds</div>
+        <p class="ctx fold"><b>System:</b> You are a helpful assistant. Answer clearly and briefly, and say so when you are unsure.</p>
+        <p class="ctx fold"><b>User:</b> The Atlantic widens about 2.5 cm per year. How long does it take to widen 1 km?</p>
+        <p class="fold thinking"><span class="ctx"><b>Your reasoning:</b></span><span class="ctx gen" data-ms="200"> The rate is in centimeters but the distance is in kilometers, so convert first. 1 km = 1,000 m = 100,000 cm. Then 100,000 ÷ 2.5 = 40,000. So about 40,000 years.</span></p>
+        <p class="last pending-line"><span class="ctx resp-label"><b>Your response: </b></span><span class="ctx gen">About 40,000 years.</span></p>
+      </div>
+    </div>
+  </div>
+  <div class="msg user appear" data-from="6"><div class="who">User</div><p>And to widen 1 mile? Show your work.</p></div>
+  <div class="round" data-see="7" data-gen="8">
+    <div class="sep"></div>
+    <div class="model">
+      <div class="transcript">
+        <div class="view-label fold">What the model sees</div>
+        <div class="who llm-label">LLM · Thought for a few seconds</div>
+        <p class="ctx fold"><b>System:</b> You are a helpful assistant. Answer clearly and briefly, and say so when you are unsure.</p>
+        <p class="ctx fold"><b>User:</b> The Atlantic widens about 2.5 cm per year. How long does it take to widen 1 km?</p>
+        <p class="ctx fold"><b>Your response:</b> About 40,000 years.</p>
+        <p class="ctx fold"><b>User:</b> And to widen 1 mile? Show your work.</p>
+        <p class="fold thinking"><span class="ctx"><b>Your reasoning:</b></span><span class="ctx gen" data-ms="200"> Same rate, 2.5 cm per year. They want the steps shown. 1 mile = 1,000 m = 100,000 cm. Then 100,000 ÷ 2.5 = 40,000.</span></p>
+        <p class="last pending-line"><span class="ctx resp-label"><b>Your response: </b></span><span class="ctx gen"><span class="flaw after-round" data-round="2">1 mile = 1,000 m</span> = 100,000 cm, and 100,000 ÷ 2.5 = 40,000. So it takes about 40,000 years.</span></p>
+      </div>
+    </div>
+  </div>
+  <div class="msg check after-round" data-round="2"><div class="who">Reasoning Error</div><p>1 mile is about 1,609 m.</p></div>
+</div>
+  <span class="fragment step" data-fragment-index="1"></span>
+  <span class="fragment step" data-fragment-index="2"></span>
+  <span class="fragment step" data-fragment-index="3"></span>
+  <span class="fragment step" data-fragment-index="4"></span>
+  <span class="fragment step" data-fragment-index="5"></span>
+  <span class="fragment step" data-fragment-index="6"></span>
+  <span class="fragment step" data-fragment-index="7"></span>
+  <span class="fragment step" data-fragment-index="8"></span>
+</div>
+```
+:::
+::::
+
+::: notes
+:::
+
+## What is Agentic AI?
+
+:::: columns
+::: {.column width="38%"}
+::: commentary
+```{=html}
+<ul>
+  <li class="fragment" data-fragment-index="1">An <strong>agent</strong> is an LLM setup to <strong>take actions</strong> on a computer, such as running commands and writing code.</li>
+  <li class="fragment" data-fragment-index="3">It works in a loop: <span class="fragment custom loop" data-fragment-index="4"><span class="fragment custom loop" data-fragment-index="8">reason</span></span>, <span class="fragment custom loop" data-fragment-index="5"><span class="fragment custom loop" data-fragment-index="9">act</span></span>, <span class="fragment custom loop" data-fragment-index="6"><span class="fragment custom loop" data-fragment-index="10">check the result</span></span>, and <span class="fragment custom loop" data-fragment-index="11">reason again</span>.</li>
+  <li class="fragment" data-fragment-index="12">It can find and fix its own mistakes, but you still decide what it may run and review what it did.</li>
+</ul>
+```
+:::
+:::
+
+::: {.column width="62%"}
+```{=html}
+<div class="agent-term">
+  <div class="task"><span class="who">Task</span> <span class="task-text">Plot earthquake magnitudes over time from quakes.csv.</span></div>
+  <div class="agent-scroll">
+  <div class="agent-step" data-step="1">
+    <div class="think seq fragment custom loop" data-fragment-index="4">I’ll write a short script that reads quakes.csv and plots magnitude over time, then run it.</div>
+    <div class="cmd seq fragment custom loop" data-fragment-index="5" data-text="python plot_quakes.py"></div>
+    <div class="out seq error fragment custom loop" data-fragment-index="6"><div>Traceback (most recent call last):</div><div>&nbsp;&nbsp;File "plot_quakes.py", line 5, in &lt;module&gt;</div><div>&nbsp;&nbsp;&nbsp;&nbsp;plt.plot(df["time"], df["magnitude"])</div><div>KeyError: 'magnitude'</div></div>
+  </div>
+  <div class="agent-step" data-step="2">
+    <div class="think seq fragment custom loop" data-fragment-index="8">There is no column called “magnitude”. I’ll check the file’s header.</div>
+    <div class="cmd seq fragment custom loop" data-fragment-index="9" data-text="head -1 quakes.csv"></div>
+    <div class="out seq fragment custom loop" data-fragment-index="10"><div>time,latitude,longitude,depth,mag</div></div>
+    <div class="think seq fragment custom loop" data-fragment-index="11">The column is named “mag”. I’ll fix line 5.</div>
+    <div class="edit seq"><div class="file">Edit plot_quakes.py</div><div class="del">-&nbsp;plt.plot(df["time"], df["magnitude"])</div><div class="add">+&nbsp;plt.plot(df["time"], df["mag"])</div></div>
+  </div>
+  <div class="agent-step" data-step="3">
+    <div class="cmd seq" data-text="python plot_quakes.py"></div>
+    <div class="out seq ok"><div>✓ Saved quakes.png (1,204 events)</div></div>
+    <div class="say seq">Done. quakes.png plots magnitude over time for 1,204 events. The first run failed because the column is named “mag”; I fixed the script and re-ran it.</div>
+  </div>
+  </div>
+  <span class="fragment step" data-fragment-index="2"></span>
+  <span class="fragment step" data-fragment-index="7"></span>
+  <span class="fragment step" data-fragment-index="13"></span>
+</div>
+```
+:::
+::::
+
+::: notes
+:::
+
 ## AI Accountability
 
 ```{=html}
@@ -894,7 +894,7 @@ Bottom line: you own every bit of the output, even if it was generated. Knowing 
 ::: notes
 :::
 
-## UT Resources
+## UT Resources and Data Guidelines
 
 ```{=html}
 <p class="tools-hint">Click a tool to open its page.</p>
